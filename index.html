@@ -140,7 +140,9 @@ footer{gap:8px}
 .pad.empty .ea{display:block;padding:6px 12px;border-radius:9px}
 .pad.empty .ea+.ea{margin-top:4px}
 .pad.empty .ea:hover{background:var(--panel2);color:var(--ink)}
-.pad.empty .ea.rec::first-letter{color:var(--stop)}
+.pad.empty .ea b{font-weight:inherit;white-space:nowrap}.pad.empty .ea .sm{display:none}
+.pad.empty .ea.rec b::first-letter{color:var(--stop)}
+@media (max-width:600px){.pad.empty .ea{padding:5px 8px;font-size:14px}.pad.empty .ea .lg{display:none}.pad.empty .ea .sm{display:inline}}
 #recDlg .box{width:min(520px,100%);max-height:94svh;overflow-y:auto}
 #recDlg h2{font-size:20px;margin:0 0 12px}
 .meter{position:relative;height:64px;border-radius:10px;background:#0d0b12;border:2px solid var(--line);overflow:hidden}
@@ -414,7 +416,7 @@ function drawPadWaves(){document.querySelectorAll('.pad[data-k]').forEach(el=>{c
 function renderBanks(){$('#banks').innerHTML=show.banks.map((B,b)=>`<button class="bank${b===bank?' cur':''}" data-b="${b}" aria-label="バンク${esc(B.name)}">${esc(B.name)}</button>`).join('')}
 function renderPads(){
   $('#grid').innerHTML=show.banks[bank].pads.map((p,i)=>{const k=bank+'-'+i,key=keyLabel(keyOf(bank,i));
-    if(!p)return `<button class="pad empty" data-e="${k}">${mode==='edit'?'<span class="ea" data-a="file">+ ファイルを追加</span><span class="ea rec" data-a="rec">● 録音する</span>':''}</button>`;
+    if(!p)return `<button class="pad empty" data-e="${k}">${mode==='edit'?'<span class="ea" data-a="file"><b class="lg">+ ファイルを追加</b><b class="sm">+ 追加</b></span><span class="ea rec" data-a="rec"><b class="lg">● 録音する</b><b class="sm">● 録音</b></span>':''}</button>`;
     const buf=bufs.get(p.audio);let len='';if(buf){const[s,e]=segOf(p,buf);len=fmt(e-s)}
     const st=buf?len:loading.has(p.audio)?'読み込み中…':failed.has(p.audio)?'読込エラー':'';
     const tags=[p.loop?'ループ':'',FI(p)>0?'IN '+p.fin+'s':'',FO(p)>0?'OUT '+p.fout+'s':'',p.solo?'他を停止':'',p.again==='restart'?'頭から':p.again==='overlap'?'重ね':''].filter(Boolean);
