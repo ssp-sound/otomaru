@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>おとまる</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14121b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="おとまる">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -199,6 +206,7 @@ footer{gap:8px}
     <div class="row"><button class="ibtn" id="exportBtn">書き出し</button><button class="ibtn" id="importBtn">読み込み</button></div>
     <p class="small">zip形式で書き出します。読み込むと、別の端末でも同じパッド構成で使用できます。</p></div>
   <div class="f"><b>キーボード</b><p class="small" style="margin:0">初期設定は 1 2 3 4 / Q W E R / A S D F / Z X C V。パッドごとに変更できます(Space、F1〜F12も可)。Esc:全停止 / ← →:バンク切り替え。</p></div>
+  <div class="f"><b>オフライン</b><p class="small" id="sOffline" style="margin:0">確認中…</p></div>
   <div class="f"><b>初期化</b><div class="row"><button class="ibtn danger" id="resetBtn">サンプル状態に初期化</button></div>
     <p class="small">Aバンクの音は、おとまる内で生成したサンプル音です。パッドと音声はこのブラウザ内に保存されます。</p></div>
 </aside>
@@ -749,6 +757,13 @@ $('#rRec').addEventListener('click',recStart);$('#rStop').addEventListener('clic
 $('#rPlay').addEventListener('click',recPreview);$('#rRetake').addEventListener('click',()=>{recPrevStop();REC.take=null;$('#rSt').textContent='0:00.0';recMsg('待機中');recUI()});
 $('#rCancel').addEventListener('click',recClose);$('#rUse').addEventListener('click',recUse);
 $('#eRec').addEventListener('click',()=>{if(editKey)recOpen(editKey)});
+/* ---------- offline (service worker) ---------- */
+const offMsg=t=>{const e=$('#sOffline');if(e)e.textContent=t};
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){
+  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>offMsg('準備完了:インターネットに接続していなくても起動できます。追加した音もこの端末に保存されています。'))
+    .catch(()=>offMsg('この環境ではオフライン起動に対応していません。'));
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+}else offMsg('この環境ではオフライン起動に対応していません(公開版をホーム画面に追加して使用してください)。');
 new ResizeObserver(()=>drawPadWaves()).observe(grid);
 
 /* ---------- sample sounds (made in code) ---------- */
