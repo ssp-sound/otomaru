@@ -153,19 +153,94 @@ footer{gap:8px}
 .recst.on{color:var(--stop)}
 #rRec{background:var(--stop);border-color:var(--stop);color:#fff}
 #rGainOut{white-space:nowrap;width:5.5em;text-align:right;font-variant-numeric:tabular-nums}
+/* cue list */
+#cues{grid-area:g;display:none;flex-direction:column;gap:10px;padding:10px max(16px,2vw);min-height:0}
+body[data-view=cues] #cues{display:flex}
+body[data-view=cues] #grid,body[data-view=cues] .banks,body[data-view=cues] .hint{display:none!important}
+#viewSeg button.on{background:var(--ink);color:var(--bg);box-shadow:none}
+.brk{display:none}
+.qnext{display:flex;gap:10px;align-items:stretch}
+.qinfo{flex:1;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:10px 16px;display:flex;flex-direction:column;justify-content:center;min-height:100px}
+.qinfo small{font-size:13px;color:var(--mute);font-weight:700}
+.qinfo .qn{font-size:clamp(20px,2.4vw,28px);font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.qinfo .qnote{font-size:15px;color:#f3e6b0;margin-top:2px;overflow-wrap:anywhere}
+.qinfo .qch{font-size:13px;color:var(--mute);margin-top:2px}
+#qGo{width:clamp(120px,16vw,200px);border:0;border-radius:16px;background:#5fd07a;color:#10231a;font-size:34px;font-weight:800;line-height:1.1;box-shadow:0 4px 0 #2f8a49;touch-action:manipulation}
+#qGo:active{transform:translateY(3px);box-shadow:0 1px 0 #2f8a49}
+#qGo small{display:block;font-size:12px;font-weight:700}
+.qnav{display:flex;flex-direction:column;gap:6px}.qnav .ibtn{flex:1;width:52px;padding:0;height:auto}
+.qrun{display:flex;gap:6px;flex-wrap:wrap}
+.qrun:empty{display:none}
+.qchip{--c:#5fd07a;display:flex;align-items:center;gap:8px;padding:3px 3px 3px 12px;border-radius:12px;background:var(--panel2);border:2px solid var(--c);font-weight:700;font-size:14px;max-width:100%}
+.qchip .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qchip .t{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.qchip button{width:40px;height:34px;border:0;border-radius:9px;background:var(--panel);font-weight:800}
+.qtools{display:none;gap:6px;flex-wrap:wrap;align-items:center}
+body[data-mode=edit] .qtools{display:flex}
+body[data-mode=edit] .qnext{display:none}
+.qtools .ibtn{flex:0 1 auto}
+#qList{flex:1;min-height:0;overflow-y:auto;border:2px solid var(--line);border-radius:14px;background:var(--panel)}
+.qrow{--c:#888;position:relative;display:grid;grid-template-columns:28px 3.2em 5.4em minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;min-height:54px;padding:6px 12px 6px 6px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;overflow:hidden;touch-action:manipulation}
+.qrow::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.qrow .qp{position:absolute;left:0;top:0;bottom:0;width:0;background:color-mix(in srgb,var(--c) 24%,transparent);pointer-events:none}
+.qrow>span{position:relative}
+.qrow .ph{display:block;color:var(--acc);font-size:15px;text-align:center}
+.qrow .no{font-weight:800;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qrow .ty{font-size:12px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--panel2);color:var(--mute);justify-self:start;white-space:nowrap}
+.qrow .nm2{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qrow .nt{display:block;font-size:12px;color:#d9cf9f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.qrow .ex{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.qrow.cur{background:color-mix(in srgb,var(--acc) 13%,transparent)}
+.qrow.cur .no{color:var(--acc)}
+.qrow.sel{outline:3px solid var(--acc);outline-offset:-3px}
+.qrow.on .ex{color:var(--ink);font-weight:800}
+.qrow.cont{border-bottom:1px dashed var(--mute)}
+.qh{display:none;cursor:grab;touch-action:none;color:var(--mute);text-align:center;font-size:20px;line-height:40px}
+body[data-mode=edit] .qh{display:block}
+body[data-mode=edit] .qrow .ph{display:none}
+.qrow.drop-b{box-shadow:inset 0 -3px 0 var(--acc)}.qrow.drop-t{box-shadow:inset 0 3px 0 var(--acc)}
+.qrow.moving{opacity:.35}
+.qempty{padding:28px 20px;color:var(--mute);text-align:center}
+#editor[data-kind=fade] .aonly,#editor[data-kind=stop] .aonly,#editor[data-kind=memo] .aonly{display:none}
+#editor:not([data-kind=pad]) .ponly{display:none}
+#editor[data-kind=pad] .qonly{display:none}
+#editor:not([data-kind=fade]) .fonly{display:none}
+#editor:not([data-kind=fade]):not([data-kind=stop]) .tonly{display:none}
+#editor[data-kind=audio] .nota,#editor[data-kind=memo] .nota{display:none}
+.dim{opacity:.35;pointer-events:none}
+@media (min-width:900px){body.sopen[data-view=cues] #cues{padding-right:calc(min(440px,100%) + 16px)}body.sopen[data-view=cues] footer{padding-right:calc(min(440px,100%) + 16px)}}
+@media (max-width:600px){
+.logo{font-size:0;gap:0}
+.brk{display:block;flex-basis:100%;height:0;order:2}
+#viewSeg{order:3}
+.banks{order:4;flex:1;width:auto}
+.qrow{grid-template-columns:22px 2.8em minmax(0,1fr) auto;gap:6px;padding-right:8px}
+.qrow .ty{display:none}
+.qnav{display:none}
+#qGo{width:112px;font-size:28px}
+.qinfo{min-height:88px;padding:8px 12px}
+}
 @media (prefers-reduced-motion:reduce){.pad,.sheet{transition:none}}
 </style>
 </head>
-<body data-mode="live">
+<body data-mode="live" data-view="pads">
 <div id="app">
 <header>
   <div class="logo"><svg viewBox="92 92 840 840" aria-hidden="true"><defs><linearGradient id="hbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2335"/><stop offset="1" stop-color="#0b0e14"/></linearGradient><clipPath id="hlens"><circle cx="462" cy="462" r="198"/></clipPath></defs><rect x="92" y="92" width="840" height="840" rx="190" fill="url(#hbg)"/><circle cx="462" cy="462" r="198" fill="#141824"/><g clip-path="url(#hlens)"><circle cx="358" cy="358" r="38" fill="#3a3f55"/><circle cx="462" cy="358" r="38" fill="#3a3f55"/><circle cx="358" cy="462" r="38" fill="#3a3f55"/><circle cx="462" cy="462" r="38" fill="#3a3f55"/><circle cx="566" cy="462" r="38" fill="#3a3f55"/><circle cx="358" cy="566" r="38" fill="#3a3f55"/><circle cx="462" cy="566" r="38" fill="#3a3f55"/><circle cx="566" cy="566" r="38" fill="#3a3f55"/><circle cx="566" cy="358" r="54" fill="none" stroke="#ffd84a" stroke-opacity=".45" stroke-width="10"/><circle cx="566" cy="358" r="38" fill="#ffd84a"/></g><circle cx="462" cy="462" r="216" fill="none" stroke="#e6e9f2" stroke-width="40"/><line x1="628" y1="628" x2="796" y2="796" stroke="#e6e9f2" stroke-width="66" stroke-linecap="round"/></svg>おとまる</div>
+  <i class="brk" aria-hidden="true"></i>
+  <div class="seg" id="viewSeg" role="group" aria-label="画面"><button data-v="pads">パッド</button><button data-v="cues">キュー</button></div>
   <div class="banks" id="banks"></div>
   <div class="seg" id="modeSeg" role="group" aria-label="モード"><button data-v="live">本番</button><button data-v="edit">編集</button></div>
   <button class="ibtn" id="openSet">設定</button>
 </header>
 <div class="hint">編集モード:パッドをクリックで設定を開きます。パッドをドラッグで移動、音声ファイルをドロップで読み込み。</div>
 <main id="grid"></main>
+<section id="cues" aria-label="キューリスト">
+  <div class="qnext"><div class="qinfo" id="qInfo"></div><div class="qnav"><button class="ibtn" id="qUp" aria-label="前のキューへ">▲</button><button class="ibtn" id="qDown" aria-label="次のキューへ">▼</button></div><button id="qGo">GO<small>Space</small></button></div>
+  <div class="qtools"><button class="ibtn" data-add="audio">+ 音</button><button class="ibtn" data-add="fade">+ フェード</button><button class="ibtn" data-add="stop">+ 停止</button><button class="ibtn" data-add="memo">+ メモ</button><span class="small">選択中のキューの下に追加します。行をクリックで設定、左端の ≡ をドラッグで並べ替え。</span></div>
+  <div class="qrun" id="qRun"></div>
+  <div id="qList" role="list"></div>
+</section>
 <footer>
   <div class="vol"><b>マスター音量</b><input type="range" id="master" min="0" max="100" step="1" aria-label="マスター音量"><output id="masterOut"></output></div>
   <label class="sf">全停止のフェード <select id="sfade"><option value="0">なし</option><option value="0.5">0.5秒</option><option value="1">1秒</option><option value="2">2秒</option><option value="3">3秒</option><option value="5">5秒</option></select></label>
@@ -175,9 +250,25 @@ footer{gap:8px}
 
 <div class="backdrop" id="backdrop"></div>
 
-<aside class="sheet" id="editor" aria-label="パッドの設定">
+<aside class="sheet" id="editor" aria-label="設定パネル" data-kind="pad">
   <div class="shead"><input type="text" id="eName" placeholder="パッドの名前" aria-label="パッドの名前"><button class="ibtn" id="eClose">閉じる</button></div>
   <div class="colors" id="eColors"></div>
+  <div class="qonly">
+    <div class="f"><b id="eKind">キュー</b><div class="two"><label>キュー番号<input type="text" id="qNum" maxlength="8"></label><label>待ち時間(秒)<input type="number" id="qPre" step="0.1" min="0" max="600" inputmode="decimal"></label></div><p class="small" style="margin:6px 0 0">待ち時間:GOを押してから実行するまでの秒数です。</p></div>
+    <div class="f" id="qNeed" style="display:none"><b>音声</b><div class="row"><button class="ibtn play" id="qPick">ファイルを選択</button><button class="ibtn" id="qRecB">録音する</button></div><select class="qfp" style="width:100%;margin-top:8px" aria-label="パッドの音を使う"></select></div>
+    <div class="f"><b>きっかけメモ</b><input type="text" id="qNote" maxlength="80" placeholder="例:「また明日」のセリフで" style="width:100%" aria-label="きっかけメモ"></div>
+    <div class="f"><b>次のキューへのつなぎ</b><div class="seg" id="qNext" style="flex-wrap:wrap"><button data-v="none">なし</button><button data-v="with">同時に実行</button><button data-v="after">終了後に実行</button></div><p class="small" id="qNextNote" style="margin:6px 0 0"></p></div>
+    <div class="tonly">
+      <div class="f"><b>対象のキュー</b><select id="qTarget" style="width:100%" aria-label="対象のキュー"></select></div>
+      <div class="two"><label id="qTimeL">フェード時間(秒)<input type="number" id="qTime" step="0.5" min="0" max="120" inputmode="decimal"></label><span></span></div>
+    </div>
+    <div class="fonly">
+      <label class="chk" style="margin-top:14px"><input type="checkbox" id="qFStop"><span>フェード後に停止</span></label>
+      <div class="f" id="qToRow"><b>目標の音量</b><div class="row"><input type="range" id="qTo" min="0" max="100" step="1" aria-label="目標の音量"><output id="qToOut" style="white-space:nowrap;width:8.5em;text-align:right;font-variant-numeric:tabular-nums"></output></div><p class="small" style="margin:0">音のキューの「音量」と同じ基準です。BGMをセリフの下に下げるときなどに使用します。</p></div>
+    </div>
+    <div class="row nota" style="margin-top:10px"><button class="ibtn play" id="qRunOne">▶ このキューを実行</button></div>
+  </div>
+  <div class="aonly">
   <div class="f"><b>波形</b>
     <div class="wavebox" id="eWaveBox"><canvas id="eWave"></canvas></div>
     <div class="row" style="margin-top:8px"><button class="ibtn sq" id="zOut" aria-label="縮小">−</button><button class="ibtn sq" id="zIn" aria-label="拡大">+</button><button class="ibtn" id="zAll">全体</button><button class="ibtn" id="zS">開始位置へ</button><button class="ibtn" id="zE">終了位置へ</button><button class="ibtn" id="eWide">パネルを広げる</button></div>
@@ -194,21 +285,25 @@ footer{gap:8px}
     <div class="fadesec" id="eFoutRow"><input type="number" id="eFout" step="0.5" min="0.1" max="60" inputmode="decimal" aria-label="フェードアウトの秒数">秒</div>
     <p class="small">フェードアウトは、停止したときとワンショットの終了時にかかります。波形上の白線は音量の変化です。</p>
   </div>
-  <div class="f"><b>音量</b><div class="row"><input type="range" id="eVol" min="0" max="100" step="1" aria-label="パッドの音量"><output id="eVolOut" style="white-space:nowrap;width:8.5em;text-align:right;font-variant-numeric:tabular-nums"></output></div></div>
-  <div class="f"><b>再生中にもう一度押したとき</b><div class="seg" id="eAgain"><button data-v="stop">停止</button><button data-v="restart">頭から再生</button><button data-v="overlap">重ねて再生</button></div></div>
-  <label class="chk"><input type="checkbox" id="eSolo"><span>再生時にほかの音を停止<br><span class="small">BGMの切り替え用。フェードインの長さでクロスフェードします</span></span></label>
-  <div class="f"><b>キー割り当て(PC)</b><div class="row"><span class="keycap" id="eKey"></span><button class="ibtn" id="eKeySet">割り当てる</button><button class="ibtn" id="eKeyNone">解除</button></div><div class="row" style="margin-top:10px;align-items:center"><span class="small" style="margin:0">キー表示の大きさ(全パッド共通)</span><div class="seg" id="eKz"><button data-v="14">小</button><button data-v="18">中</button><button data-v="24">大</button><button data-v="32">特大</button></div></div><p class="small">「割り当てる」を押してから、使用するキーを押します。同じバンク内で重複したキーは、元のパッド側が解除されます。</p></div>
-  <div class="f"><b>音声ファイル</b><p class="small" id="eFile" style="margin:0 0 8px;overflow-wrap:anywhere"></p>
-    <div class="row"><button class="ibtn" id="eReplace">差し替え</button><button class="ibtn" id="eRec">録音して差し替え</button><button class="ibtn danger" id="eClear">パッドをクリア</button></div></div>
+  <div class="f"><b>音量</b><div class="row"><input type="range" id="eVol" min="0" max="100" step="1" aria-label="音量"><output id="eVolOut" style="white-space:nowrap;width:8.5em;text-align:right;font-variant-numeric:tabular-nums"></output></div></div>
+  </div>
+  <div class="f ponly"><b>再生中にもう一度押したとき</b><div class="seg" id="eAgain"><button data-v="stop">停止</button><button data-v="restart">頭から再生</button><button data-v="overlap">重ねて再生</button></div></div>
+  <label class="chk ponly"><input type="checkbox" id="eSolo"><span>再生時にほかの音を停止<br><span class="small">BGMの切り替え用。フェードインの長さでクロスフェードします</span></span></label>
+  <div class="f ponly"><b>キー割り当て(PC)</b><div class="row"><span class="keycap" id="eKey"></span><button class="ibtn" id="eKeySet">割り当てる</button><button class="ibtn" id="eKeyNone">解除</button></div><div class="row" style="margin-top:10px;align-items:center"><span class="small" style="margin:0">キー表示の大きさ(全パッド共通)</span><div class="seg" id="eKz"><button data-v="14">小</button><button data-v="18">中</button><button data-v="24">大</button><button data-v="32">特大</button></div></div><p class="small">「割り当てる」を押してから、使用するキーを押します。同じバンク内で重複したキーは、元のパッド側が解除されます。</p></div>
+  <div class="f aonly"><b>音声ファイル</b><p class="small" id="eFile" style="margin:0 0 8px;overflow-wrap:anywhere"></p>
+    <div class="row"><button class="ibtn" id="eReplace">差し替え</button><button class="ibtn" id="eRec">録音して差し替え</button><button class="ibtn danger ponly" id="eClear">パッドをクリア</button></div>
+    <div class="qonly" style="margin-top:8px"><select class="qfp" id="qFromPad" style="width:100%" aria-label="パッドの音を使う"></select></div></div>
+  <div class="f qonly"><b>キューの操作</b><div class="row"><button class="ibtn" id="qDup">複製</button><button class="ibtn danger" id="qDel">キューを削除</button></div></div>
 </aside>
 
 <aside class="sheet" id="settings" aria-label="設定">
   <div class="shead"><h2 style="flex:1">設定</h2><button class="ibtn" id="sClose">閉じる</button></div>
+  <div class="f"><b>起動時に開く画面</b><div class="seg" id="sStart"><button data-v="pads">パッド</button><button data-v="cues">キュー</button></div></div>
   <div class="f"><b>バンク名</b><div class="two" id="bankNames"></div></div>
-  <div class="f"><b>ショーファイル(パッド設定と音声をまとめたファイル)</b>
+  <div class="f"><b>ショーファイル(パッド・キューの設定と音声をまとめたファイル)</b>
     <div class="row"><button class="ibtn" id="exportBtn">書き出し</button><button class="ibtn" id="importBtn">読み込み</button></div>
     <p class="small">zip形式で書き出します。読み込むと、別の端末でも同じパッド構成で使用できます。</p></div>
-  <div class="f"><b>キーボード</b><p class="small" style="margin:0">初期設定は 1 2 3 4 / Q W E R / A S D F / Z X C V。パッドごとに変更できます(Space、F1〜F12も可)。Esc:全停止 / ← →:バンク切り替え。</p></div>
+  <div class="f"><b>キーボード</b><p class="small" style="margin:0">初期設定は 1 2 3 4 / Q W E R / A S D F / Z X C V。パッドごとに変更できます(Space、F1〜F12も可)。Esc:全停止 / ← →:バンク切り替え。<br>キュー画面:Space で GO / ↑ ↓ で次のキューを選択 / Esc で全停止。</p></div>
   <div class="f"><b>オフライン</b><p class="small" id="sOffline" style="margin:0">確認中…</p></div>
   <div class="f"><b>初期化</b><div class="row"><button class="ibtn danger" id="resetBtn">サンプル状態に初期化</button></div>
     <p class="small">Aバンクの音は、おとまる内で生成したサンプル音です。パッドと音声はこのブラウザ内に保存されます。</p></div>
@@ -261,17 +356,21 @@ const dbKeys=s=>db?req(s,'readonly',o=>o.getAllKeys()).then(r=>r||[]):Promise.re
 /* ---------- state ---------- */
 let show=null,bank=0,mode='live',editKey=null,view='all',pendingKey=null;
 const bufs=new Map(),peaks=new Map(),loading=new Set(),failed=new Set();
-const blankShow=()=>({v:2,master:80,stopFade:1,keySize:18,banks:Array.from({length:NB},(_,b)=>({name:'ABCD'[b],pads:Array(16).fill(null)}))});
+const blankShow=()=>({v:2,master:80,stopFade:1,keySize:18,startView:'pads',cues:[],banks:Array.from({length:NB},(_,b)=>({name:'ABCD'[b],pads:Array(16).fill(null)}))});
 const newPad=o=>Object.assign({name:'',color:COLORS[0],audio:null,file:'',start:0,end:null,loop:false,fin:1,fout:1,finOn:false,foutOn:false,vol:100,again:'stop',solo:false,key:null},o);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const newCue=o=>Object.assign({id:'',type:'audio',num:'',name:'',note:'',pre:0,next:'none',color:COLORS[5],audio:null,file:'',start:0,end:null,loop:false,fin:1,fout:1,finOn:false,foutOn:false,vol:100,target:'',time:3,to:50,fstop:true},o);
+const normCues=a=>{const seen=new Set();return(Array.isArray(a)?a:[]).slice(0,999).filter(c=>c&&['audio','fade','stop','memo'].includes(c.type)).map(c=>{const q=newCue(c);let id=String(c.id||uid());if(seen.has(id))id=uid();seen.add(id);q.id=id;
+  q.num=String(q.num??'').slice(0,8);q.name=String(q.name||'').slice(0,40);q.note=String(q.note||'').slice(0,80);q.pre=num(q.pre,0,600);q.next=['none','with','after'].includes(q.next)?q.next:'none';q.time=num(q.time,0,120);q.to=num(q.to,0,100);q.vol=num(q.vol,0,100);q.fstop=!!q.fstop;q.loop=!!q.loop;q.target=String(q.target||'');return q})};
 const mig=(q,p,v)=>{if(p.finOn===undefined){q.finOn=+p.fin>0;q.foutOn=+p.fout>0;if(!(+p.fin>0))q.fin=1;if(!(+p.fout>0))q.fout=1}
   if(v<2&&String(q.audio).startsWith('demo_'))Object.assign(q,{loop:false,again:'stop',solo:false,finOn:false,foutOn:false,fin:1,fout:1});return q};
-const normalize=s=>{const n=blankShow();if(!s||!Array.isArray(s.banks))return n;n.master=num(s.master??80,0,100);n.stopFade=num(s.stopFade??1,0,10);n.keySize=[14,18,24,32].includes(+s.keySize)?+s.keySize:18;
+const normalize=s=>{const n=blankShow();if(!s||!Array.isArray(s.banks))return n;n.master=num(s.master??80,0,100);n.stopFade=num(s.stopFade??1,0,10);n.keySize=[14,18,24,32].includes(+s.keySize)?+s.keySize:18;n.startView=s.startView==='cues'?'cues':'pads';n.cues=normCues(s.cues);
   s.banks.slice(0,NB).forEach((B,b)=>{n.banks[b].name=String(B?.name||n.banks[b].name).slice(0,12);(B?.pads||[]).slice(0,16).forEach((p,i)=>{n.banks[b].pads[i]=p&&p.audio?mig(newPad(p),p,s.v||1):null})});return n};
 const keyOf=(b,i)=>{const p=show.banks[b].pads[i];return p&&p.key!=null?p.key:KEYS[i]};
 function assignKey(k){const[b,i]=editKey.split('-').map(Number),P=show.banks[b].pads;P.forEach((q,j)=>{if(q&&j!==i&&keyOf(b,j)===k)q.key=''});P[i].key=k===KEYS[i]?null:k;save();renderPads();fillEditor()}
-const padAt=k=>{const[b,i]=k.split('-').map(Number);return show.banks[b]?.pads[i]||null};
+const padAt=k=>{if(!k)return null;if(k.startsWith('q:'))return show.cues.find(c=>c.id===k.slice(2))||null;const[b,i]=k.split('-').map(Number);return show.banks[b]?.pads[i]||null};
 let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>dbPut('kv','show',JSON.stringify(show)),300)};
-const referenced=()=>new Set(show.banks.flatMap(B=>B.pads.filter(Boolean).map(p=>p.audio)));
+const referenced=()=>new Set([...show.banks.flatMap(B=>B.pads.filter(Boolean).map(p=>p.audio)),...show.cues.filter(c=>c.type==='audio'&&c.audio).map(c=>c.audio)]);
 let gcT;const gc=()=>{clearTimeout(gcT);gcT=setTimeout(async()=>{const r=referenced();for(const k of await dbKeys('audio'))if(!r.has(k)){await dbDel('audio',k);bufs.delete(k);peaks.delete(k)}},1500)};
 
 /* ---------- audio engine ---------- */
@@ -319,9 +418,9 @@ function trigger(key){
 }
 let lastStop=0;
 function stopAll(force){
-  const now=performance.now();const quick=force||(now-lastStop<2000&&voices.some(v=>v.stopping));lastStop=now;
+  const now=performance.now();const quick=force||(now-lastStop<2000&&voices.some(v=>v.stopping));lastStop=now;const hadPend=qPend.length>0;qCancel();
   voices.forEach(v=>stopVoice(v,quick?0:show.stopFade));tick();
-  if(voices.length)toast(quick?'即停止しました':'フェードアウト中…');
+  if(voices.length)toast(quick?'即停止しました':'フェードアウト中…');else if(hadPend)toast('待機中のキューを取り消しました');
 }
 
 /* ---------- decoding ---------- */
@@ -369,7 +468,7 @@ async function ensure(id){
   try{const a=await dbGet('audio',id);if(!a)throw 0;const b=await decode(a.bytes);bufs.set(id,b);peaks.set(id,makePeaks(b));failed.delete(id)}catch(e){failed.add(id)}
   loading.delete(id);renderPads();if(editKey)fillEditor();
 }
-const loadAll=()=>show.banks.forEach(B=>B.pads.forEach(p=>p&&ensure(p.audio)));
+const loadAll=()=>{show.banks.forEach(B=>B.pads.forEach(p=>p&&ensure(p.audio)));show.cues.forEach(c=>c.audio&&ensure(c.audio))};
 
 /* ---------- adding files ---------- */
 async function addFile(f,key){
@@ -381,13 +480,16 @@ async function addFile(f,key){
   const id='a'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
   await dbPut('audio',id,{name:f.name,mime,bytes:store});
   bufs.set(id,buf);peaks.set(id,makePeaks(buf));
+  if(key.startsWith('q:')){const c=padAt(key);if(!c)return false;Object.assign(c,{audio:id,file:f.name,start:0,end:null,name:c.name||f.name.replace(/\.[^.]+$/,'')});save();gc();renderPads();return true}
   const[b,i]=key.split('-').map(Number),old=show.banks[b].pads[i],base=f.name.replace(/\.[^.]+$/,'');
   show.banks[b].pads[i]=old?Object.assign(old,{audio:id,file:f.name,start:0,end:null,name:old.name||base}):newPad({audio:id,file:f.name,name:base,color:COLORS[i%8]});
   if(!old&&show.banks[b].pads.some((q,j)=>q&&j!==i&&keyOf(b,j)===KEYS[i]))show.banks[b].pads[i].key='';
   save();gc();renderPads();return true;
 }
 async function addFiles(files,key){
-  files=[...files];if(!files.length)return;const[b,i0]=key.split('-').map(Number);const slots=[i0];
+  files=[...files];if(!files.length)return;
+  if(key.startsWith('q:')){let k=key,ok=0;for(const f of files){if(ok){const c=insCue('audio',k.slice(2));k='q:'+c.id}if(await addFile(f,k))ok++}if(ok>1)toast(`${ok}個のキューを追加しました`);if(editKey===key)fillEditor();return}
+  const[b,i0]=key.split('-').map(Number);const slots=[i0];
   for(let j=i0+1;j<16&&slots.length<files.length;j++)if(!show.banks[b].pads[j])slots.push(j);
   let ok=0;for(let n=0;n<slots.length;n++)if(await addFile(files[n],b+'-'+slots[n]))ok++;
   if(files.length>slots.length)toast(`空きパッドが足りず、${files.length-slots.length}個は読み込めませんでした`);else if(ok)toast(`${ok}個の音声を読み込みました`);
@@ -421,7 +523,7 @@ function renderPads(){
     const st=buf?len:loading.has(p.audio)?'読み込み中…':failed.has(p.audio)?'読込エラー':'';
     const tags=[p.loop?'ループ':'',FI(p)>0?'IN '+p.fin+'s':'',FO(p)>0?'OUT '+p.fout+'s':'',p.solo?'他を停止':'',p.again==='restart'?'頭から':p.again==='overlap'?'重ね':''].filter(Boolean);
     return `<button class="pad${editKey===k?' sel':''}" data-k="${k}" data-len="${len}" style="--c:${esc(p.color)}"><canvas class="wf"></canvas><span class="prog"></span><span class="key">${key}</span><span class="nm">${esc(p.name||'(無題)')}</span><span class="foot"><span class="tags">${tags.map(t=>`<i>${esc(t)}</i>`).join('')}</span><span class="tm">${esc(st)}</span></span></button>`}).join('');
-  drawPadWaves();tick();
+  drawPadWaves();renderCues();tick();
 }
 const setKz=()=>$('#grid').style.setProperty('--kz',show.keySize+'px');
 const renderAll=()=>{setKz();renderBanks();renderPads();$('#master').value=show.master;$('#masterOut').textContent=show.master;$('#sfade').value=String(show.stopFade);setMaster()};
@@ -436,7 +538,8 @@ function frame(){
     tm.textContent=v.loop?'↻ '+fmt(p-v.s):'−'+fmt(v.e-p)});
   document.querySelectorAll('.bank').forEach(el=>el.classList.toggle('live',voices.some(v=>!v.stopping&&v.key.startsWith(el.dataset.b+'-'))));
   if(editKey){const v=latest.get(editKey);drawEditor(v&&!v.stopping?pos(v):null)}
-  if(voices.length)tick();
+  frameCues(latest,pos);
+  if(voices.length||qPend.length)tick();
 }
 
 /* ---------- editor ---------- */
@@ -475,21 +578,24 @@ function drawEditor(ph){
   for(let i=Math.ceil(v0/st-1e-9);i*st<=v1+1e-9;i++){const x=X(i*st);c.fillRect(x,H-RH,1,6);c.fillText(fmtT(i*st,dec),x+3,H-5)}
 }
 function fillEditor(){
-  const p=padAt(editKey);if(!p){closeSheets();return}const buf=bufs.get(p.audio);
-  $('#eName').value=p.name;document.querySelectorAll('#eColors button').forEach(b=>b.classList.toggle('on',b.dataset.c===p.color));
+  const p=padAt(editKey);if(!p){closeSheets();return}const isQ=editKey.startsWith('q:'),kind=isQ?p.type:'pad';$('#editor').dataset.kind=kind;
+  $('#eName').value=p.name;$('#eName').placeholder=isQ?'キューの名前':'パッドの名前';document.querySelectorAll('#eColors button').forEach(b=>b.classList.toggle('on',b.dataset.c===p.color));
+  if(isQ)fillCue(p);if(kind==='fade'||kind==='stop'||kind==='memo')return;const buf=bufs.get(p.audio);
   const[s,e]=buf?segOf(p,buf):[p.start,p.end];$('#eStart').value=(+s).toFixed(2);$('#eEnd').value=e==null?'':(+e).toFixed(2);
-  $('#eLen').textContent=buf?lenText(p,buf):loading.has(p.audio)?'読み込み中…':'この音声ファイルを読み込めませんでした。差し替えてください';
+  $('#eLen').textContent=buf?lenText(p,buf):!p.audio?'音声が設定されていません。下の「音声ファイル」で選択してください。':loading.has(p.audio)?'読み込み中…':'この音声ファイルを読み込めませんでした。差し替えてください';
+  $('#eReplace').textContent=p.audio?'差し替え':'ファイルを選択';$('#eRec').textContent=p.audio?'録音して差し替え':'録音する';
   segSet('eLoop',p.loop?1:0);$('#eFinOn').checked=!!p.finOn;$('#eFoutOn').checked=!!p.foutOn;$('#eFin').value=p.fin;$('#eFout').value=p.fout;
   $('#eFinRow').classList.toggle('off',!p.finOn);$('#eFoutRow').classList.toggle('off',!p.foutOn);
   $('#eVol').value=p.vol;$('#eVolOut').textContent=p.vol+'%('+dB(p.vol)+')';
-  segSet('eAgain',p.again);segSet('eKz',String(show.keySize));$('#eSolo').checked=!!p.solo;$('#eFile').textContent=p.file||'';
+  $('#eFile').textContent=p.file||'';
+  if(!isQ){segSet('eAgain',p.again);segSet('eKz',String(show.keySize));$('#eSolo').checked=!!p.solo;
   const kk=keyOf(...editKey.split('-').map(Number)),kc=$('#eKey');kc.textContent=kk?keyLabel(kk):'なし';kc.classList.toggle('none',!kk);
-  $('#eKeySet').classList.toggle('wait',keyWait);$('#eKeySet').textContent=keyWait?'キー入力待ち…(Escで取消)':'割り当てる';
+  $('#eKeySet').classList.toggle('wait',keyWait);$('#eKeySet').textContent=keyWait?'キー入力待ち…(Escで取消)':'割り当てる'}
   drawEditor(null);
 }
-function openEditor(k){editKey=k;vw=null;keyWait=false;closeSet();$('#editor').classList.add('open');$('#backdrop').classList.toggle('on',innerWidth<900);fillEditor();renderPads()}
+function openEditor(k){editKey=k;vw=null;keyWait=false;closeSet();document.body.classList.add('sopen');$('#editor').classList.add('open');$('#backdrop').classList.toggle('on',innerWidth<900);fillEditor();renderPads()}
 const closeSet=()=>$('#settings').classList.remove('open');
-function closeSheets(){editKey=null;keyWait=false;$('#editor').classList.remove('open');closeSet();$('#backdrop').classList.remove('on');renderPads()}
+function closeSheets(){editKey=null;keyWait=false;document.body.classList.remove('sopen');$('#editor').classList.remove('open');closeSet();$('#backdrop').classList.remove('on');renderPads()}
 const edit=fn=>{const p=padAt(editKey);if(!p)return;fn(p);save();renderPads();fillEditor()};
 $('#eName').addEventListener('input',e=>{const p=padAt(editKey);if(!p)return;p.name=e.target.value.slice(0,40);save();renderPads()});
 $('#eColors').addEventListener('click',e=>{const c=e.target.dataset.c;if(c)edit(p=>p.color=c)});
@@ -506,7 +612,7 @@ $('#eKz').addEventListener('click',e=>{const v=+e.target.dataset.v;if(!v)return;
 $('#eAgain').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)edit(p=>p.again=v)});
 $('#eKeySet').addEventListener('click',e=>{keyWait=!keyWait;e.currentTarget.blur();fillEditor()});
 $('#eKeyNone').addEventListener('click',()=>{keyWait=false;edit(p=>p.key='')});
-$('#ePlay').addEventListener('click',()=>editKey&&trigger(editKey));
+$('#ePlay').addEventListener('click',()=>{if(!editKey)return;if(!editKey.startsWith('q:')){trigger(editKey);return}const mine=voices.filter(v=>v.key===editKey&&!v.stopping);if(mine.length)mine.forEach(v=>stopVoice(v,FO(padAt(editKey))));else play(editKey);tick()});
 $('#eTail').addEventListener('click',()=>{const p=padAt(editKey),b=p&&bufs.get(p.audio);if(!b)return;voices.filter(v=>v.key===editKey).forEach(v=>stopVoice(v,0.02));const[,e]=segOf(p,b);play(editKey,e-5)});
 $('#eStop').addEventListener('click',()=>voices.filter(v=>v.key===editKey).forEach(v=>stopVoice(v,0.05)));
 $('#eReplace').addEventListener('click',()=>{pendingKey=editKey;$('#fileIn').click()});
@@ -548,7 +654,7 @@ $('#eWide').addEventListener('click',e=>{const w=$('#editor').classList.toggle('
   new ResizeObserver(()=>drawEditor(null)).observe(box)}
 
 /* ---------- settings ---------- */
-function openSettings(){editKey=null;$('#editor').classList.remove('open');$('#settings').classList.add('open');$('#backdrop').classList.toggle('on',innerWidth<900);
+function openSettings(){editKey=null;document.body.classList.add('sopen');segSet('sStart',show.startView);$('#editor').classList.remove('open');$('#settings').classList.add('open');$('#backdrop').classList.toggle('on',innerWidth<900);
   $('#bankNames').innerHTML=show.banks.map((B,b)=>`<label>バンク${b+1}<input type="text" id="bn${b}" data-b="${b}" maxlength="12" value="${esc(B.name)}"></label>`).join('');renderPads()}
 $('#openSet').addEventListener('click',openSettings);
 $('#bankNames').addEventListener('input',e=>{const b=e.target.dataset.b;if(b==null)return;show.banks[b].name=e.target.value||'ABCD'[b];save();renderBanks()});
@@ -588,11 +694,11 @@ $('#importBtn').addEventListener('click',()=>$('#impIn').click());
 $('#impIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const z=await unzip(await f.arrayBuffer());const jn=z.names.find(x=>/(^|\/)otomaru\.json$/.test(x));if(!jn)throw 0;const dir=jn.slice(0,-'otomaru.json'.length);
     const h=JSON.parse(new TextDecoder().decode(await z.get(jn)));if(h.app!=='otomaru')throw 0;
-    if(!await ask(`現在のパッドを「${f.name}」の内容に置き換えますか?`,'置き換える'))return;
+    if(!await ask(`現在のパッドとキューを「${f.name}」の内容に置き換えますか?`,'置き換える'))return;
     stopAll(true);toast('読み込み中…');for(const a of h.audio||[]){const b=await z.get(dir+a.path);if(b)await dbPut('audio',String(a.id),{name:String(a.name),mime:String(a.mime||''),bytes:b})}
-    show=normalize(h.show);bufs.clear();peaks.clear();bank=0;save();gc();closeSheets();renderAll();loadAll();toast('読み込みました')}
+    show=normalize(h.show);bufs.clear();peaks.clear();bank=0;qph=0;save();gc();closeSheets();renderAll();loadAll();toast('読み込みました')}
   catch(err){toast('おとまるのショーファイルではありません')}});
-$('#resetBtn').addEventListener('click',async()=>{if(!await ask('すべてのパッドを消去して、サンプル状態に初期化しますか?(元に戻せません)','初期化'))return;stopAll(true);closeSheets();await makeDemo();bank=0;renderAll();toast('初期化しました')});
+$('#resetBtn').addEventListener('click',async()=>{if(!await ask('すべてのパッドとキューを消去して、サンプル状態に初期化しますか?(元に戻せません)','初期化'))return;stopAll(true);closeSheets();await makeDemo();bank=0;qph=0;renderAll();toast('初期化しました')});
 
 /* ---------- main controls ---------- */
 function setMode(m){mode=m;document.body.dataset.mode=m;segSet('modeSeg',m);if(m==='live')closeSheets();else renderPads()}
@@ -642,6 +748,10 @@ document.addEventListener('keydown',e=>{
   if(e.target.closest('input,select,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;
   if(e.key==='Escape'){e.preventDefault();if($('#dlg').classList.contains('on'))return;stopAll(false);return}
   if(e.repeat)return;
+  if(scr==='cues'){
+    if(e.key===' '){e.preventDefault();if(document.activeElement&&document.activeElement.tagName==='BUTTON')document.activeElement.blur();qGo();return}
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();qMove(e.key==='ArrowDown'?1:-1);return}
+    return}
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){bank=(bank+(e.key==='ArrowRight'?1:NB-1))%NB;renderBanks();renderPads();return}
   const k=normKey(e);if(!k)return;const i=show.banks[bank].pads.findIndex((p,j)=>p&&keyOf(bank,j)===k);if(i>=0){e.preventDefault();if(document.activeElement&&document.activeElement.tagName==='BUTTON')document.activeElement.blur();trigger(bank+'-'+i)}});
 /* ---------- recording ---------- */
@@ -661,8 +771,9 @@ function recUI(){
 }
 async function recOpen(key){
   REC.key=key;REC.take=null;REC.chunks=[];REC.frames=0;
-  const p=padAt(key),[b,i]=key.split('-').map(Number);
-  $('#rTitle').textContent=`録音(バンク${show.banks[b].name} / パッド${i+1}${p&&p.name?' 「'+p.name+'」':''})`;
+  const p=padAt(key);
+  if(key.startsWith('q:'))$('#rTitle').textContent=`録音(キュー${p&&p.num?' '+p.num:''}${p&&p.name?' 「'+p.name+'」':''})`;
+  else{const[b,i]=key.split('-').map(Number);$('#rTitle').textContent=`録音(バンク${show.banks[b].name} / パッド${i+1}${p&&p.name?' 「'+p.name+'」':''})`}
   $('#rSt').textContent='0:00.0';$('#recDlg').classList.add('on');recUI();unlock();
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){recMsg('この環境では録音できません。公開版、または配布版をChromeなどで開いて使用してください。');return}
   await recStream();recLoop();
@@ -752,7 +863,7 @@ async function recClose(){
 async function recUse(){if(!REC.take)return;const key=REC.key,d=new Date(),z=n=>String(n).padStart(2,'0');
   const name=`録音_${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}.wav`;
   const f=new File([REC.take],name,{type:'audio/wav'});REC.take=null;await recClose();
-  if(await addFile(f,key)){toast('録音をパッドに入れました');if(mode==='edit')openEditor(key)}}
+  if(await addFile(f,key)){toast(key.startsWith('q:')?'録音をキューに入れました':'録音をパッドに入れました');if(mode==='edit')openEditor(key)}}
 $('#rType').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v||REC.on||v===REC.type)return;REC.type=v;REC.dev='';recSave();recUI();recStream()});
 $('#rDev').addEventListener('change',e=>{REC.dev=e.target.value;recSave();recStream()});
 $('#rGain').addEventListener('input',e=>{REC.gain=+e.target.value;if(REC.g)REC.g.gain.setTargetAtTime(Math.pow(10,REC.gain/20),ctx.currentTime,0.02);recSave();recUI()});
@@ -760,6 +871,105 @@ $('#rRec').addEventListener('click',recStart);$('#rStop').addEventListener('clic
 $('#rPlay').addEventListener('click',recPreview);$('#rRetake').addEventListener('click',()=>{recPrevStop();REC.take=null;$('#rSt').textContent='0:00.0';recMsg('待機中');recUI()});
 $('#rCancel').addEventListener('click',recClose);$('#rUse').addEventListener('click',recUse);
 $('#eRec').addEventListener('click',()=>{if(editKey)recOpen(editKey)});
+/* ---------- cue list ---------- */
+let scr='pads',qph=0,qPend=[],lastGo=0,qd=null,runSig='';
+const TYPEL={audio:'音',fade:'フェード',stop:'停止',memo:'メモ'};
+const KINDL={audio:'音のキュー',fade:'フェードのキュー',stop:'停止のキュー',memo:'メモのキュー'};
+const cueIdx=id=>show.cues.findIndex(c=>c.id===id);
+const cueById=id=>show.cues.find(c=>c.id===id);
+const nextNum=()=>{const ns=show.cues.map(c=>parseFloat(c.num)).filter(isFinite);return String(Math.floor(ns.length?Math.max(...ns):0)+1)};
+function dispName(c){if(c.name)return c.name;const t=c.target&&cueById(c.target),tn=t?(t.name||'(無題)'):'';
+  return c.type==='audio'?(c.file?c.file.replace(/\.[^.]+$/,''):'(音声未設定)'):c.type==='fade'?(t?tn+' をフェード':'フェード(対象未設定)'):c.type==='stop'?(c.target?(t?tn+' を停止':'停止(対象なし)'):'すべて停止'):'メモ'}
+function cueEx(c){const a=[];if(c.pre>0)a.push('待 '+c.pre+'s');
+  if(c.type==='audio'){const b=bufs.get(c.audio);if(b){const[s,e]=segOf(c,b);a.push((c.loop?'↻ ':'')+fmt(e-s))}else if(c.loop)a.push('↻')}
+  else if(c.type==='fade')a.push(c.time+'s → '+(c.fstop?'停止':c.to+'%'));
+  else if(c.type==='stop'&&c.time>0)a.push('F '+c.time+'s');
+  if(c.next==='with')a.push('⇣同時');else if(c.next==='after')a.push('⇣終了後');return a.join('  ')}
+function insCue(type,afterId){const c=newCue({id:uid(),type,num:nextNum(),color:{audio:COLORS[5],fade:COLORS[4],stop:COLORS[0],memo:COLORS[2]}[type]});
+  let i=afterId!=null?cueIdx(afterId):-1;i=i<0?show.cues.length:i+1;
+  if(type==='fade'){const prev=show.cues.slice(0,i).reverse().find(x=>x.type==='audio');if(prev)c.target=prev.id}
+  if(type==='stop')c.time=0;
+  show.cues.splice(i,0,c);save();return c}
+function renderCues(){if(!show)return;const L=show.cues;if(qph>L.length)qph=L.length;
+  $('#qList').innerHTML=L.length?L.map((c,i)=>{const ex=cueEx(c);return `<button class="qrow${i===qph?' cur':''}${editKey==='q:'+c.id?' sel':''}${c.next!=='none'?' cont':''}" data-q="${esc(c.id)}" data-i="${i}" data-ex="${esc(ex)}" style="--c:${esc(c.color)}" role="listitem"><span class="qp"></span><span class="c0"><span class="ph">${i===qph?'▶':''}</span><span class="qh" aria-label="並べ替え">≡</span></span><span class="no">${esc(c.num)}</span><span class="ty">${TYPEL[c.type]}</span><span class="nm2">${esc(dispName(c))}${c.note?`<span class="nt">${esc(c.note)}</span>`:''}</span><span class="ex">${esc(ex)}</span></button>`}).join('')
+    :'<div class="qempty">キューがありません。<br>「編集」に切り替えて、「+ 音」「+ フェード」などから追加します。</div>';
+  const c=L[qph],n=c?chainEnd(qph)-qph:0;
+  $('#qInfo').innerHTML=`<small>次のキュー</small>`+(c?`<div class="qn">${esc(c.num)}${c.num?' ':''}${esc(dispName(c))}</div>${c.note?`<div class="qnote">${esc(c.note)}</div>`:''}${n?`<div class="qch">続けて ${n} 件のキューも実行します</div>`:''}`:`<div class="qn" style="color:var(--mute)">${L.length?'(最後のキューまで実行しました)':'(キューがありません)'}</div>`);
+  $('#qGo').disabled=!c;runSig='';tick()}
+const scrollPh=()=>{const el=$('#qList').querySelector('.qrow.cur');if(el)el.scrollIntoView({block:'nearest'})};
+function chainEnd(i){let j=i;while(j<show.cues.length-1&&show.cues[j].next!=='none')j++;return j}
+function cueDur(c){if(c.type==='audio'){const b=bufs.get(c.audio);if(!b||c.loop)return null;const[s,e]=segOf(c,b);return e-s}return c.type==='memo'?0:c.time}
+function fireCue(c){unlock();
+  if(c.type==='audio'){if(!c.audio){toast(`キュー${c.num}には音声が設定されていません`);return}play('q:'+c.id)}
+  else if(c.type==='fade'){if(!c.target)return;const t=ctx.currentTime,T=Math.max(0.02,c.time);
+    voices.filter(v=>v.key==='q:'+c.target&&!v.stopping).forEach(v=>{if(c.fstop)stopVoice(v,T);else{const g=v.pv.gain,cur=g.value;g.cancelScheduledValues(t);g.setValueAtTime(cur,t);g.linearRampToValueAtTime(vg(c.to),t+T)}})}
+  else if(c.type==='stop')voices.filter(v=>!v.stopping&&(!c.target||v.key==='q:'+c.target)).forEach(v=>stopVoice(v,c.time));
+  tick()}
+function qSched(id,sec,fn){const p={id,due:performance.now()+sec*1000};p.tm=setTimeout(()=>{qPend=qPend.filter(x=>x!==p);fn();tick()},sec*1000);qPend.push(p);tick()}
+function qCancel(id){qPend.filter(p=>id==null||p.id===id).forEach(p=>clearTimeout(p.tm));qPend=id==null?[]:qPend.filter(p=>p.id!==id);tick()}
+function runCue(i){const c=show.cues[i];if(!c)return;
+  const go=()=>{fireCue(c);const j=cueIdx(c.id),n=j<0?null:show.cues[j+1];if(!n)return;
+    if(c.next==='with')runCue(j+1);
+    else if(c.next==='after'){const d=cueDur(c);if(d!=null)qSched(n.id,d,()=>{const k=cueIdx(n.id);if(k>=0)runCue(k)})}};
+  if(c.pre>0)qSched(c.id,c.pre,go);else go()}
+function qGo(){if(!show.cues.length)return;const now=performance.now();if(now-lastGo<250)return;lastGo=now;unlock();
+  if(qph>=show.cues.length){toast('最後のキューまで実行しました');return}
+  const i=qph;qph=chainEnd(i)+1;runCue(i);renderCues();scrollPh()}
+function qMove(d){qph=Math.max(0,Math.min(show.cues.length,qph+d));renderCues();scrollPh()}
+function frameCues(latest,pos){if(scr!=='cues')return;
+  document.querySelectorAll('.qrow').forEach(el=>{const v=latest.get('q:'+el.dataset.q),pr=el.querySelector('.qp'),ex=el.querySelector('.ex');
+    if(!v){if(el.classList.contains('on')){el.classList.remove('on');pr.style.width='0';ex.textContent=el.dataset.ex}return}
+    const p=pos(v);pr.style.width=Math.min(100,(p-v.s)/(v.e-v.s)*100)+'%';el.classList.add('on');ex.textContent=v.stopping?'停止中':v.loop?'↻ '+fmt(p-v.s):'−'+fmt(v.e-p)});
+  const items=[...latest.values()].filter(v=>v.key.startsWith('q:')).map(v=>({v,c:padAt(v.key)})).filter(x=>x.c),pend=qPend.map(p=>({p,c:cueById(p.id)})).filter(x=>x.c);
+  const sig=items.map(x=>x.v.key).join()+'|'+pend.map(x=>x.p.id).join(),run=$('#qRun');
+  if(sig!==runSig){runSig=sig;run.innerHTML=items.map(({c})=>`<span class="qchip" style="--c:${esc(c.color)}"><span class="n">${esc(c.num)} ${esc(dispName(c))}</span><span class="t"></span><button data-qs="${esc(c.id)}" aria-label="停止">■</button></span>`).join('')+pend.map(({c})=>`<span class="qchip" style="--c:var(--line)"><span class="n">${esc(c.num)} ${esc(dispName(c))}</span><span class="t"></span><button data-qp="${esc(c.id)}" aria-label="取り消し">✕</button></span>`).join('')}
+  const ts=run.querySelectorAll('.t'),now=performance.now();
+  items.forEach(({v},k)=>{const p=pos(v);if(ts[k])ts[k].textContent=v.stopping?'停止中':v.loop?'↻ '+fmt(p-v.s):'−'+fmt(v.e-p)});
+  pend.forEach(({p},k)=>{const t=ts[items.length+k];if(t)t.textContent='待機 '+Math.max(0,(p.due-now)/1000).toFixed(1)+'s'})}
+function fillCue(c){$('#eKind').textContent=KINDL[c.type];$('#qNum').value=c.num;$('#qPre').value=c.pre;$('#qNote').value=c.note;segSet('qNext',c.next);
+  $('#qNextNote').textContent={none:'次のキューは、もう一度GOを押したときに実行します。',with:'このキューを実行すると同時に、次のキューも実行します。',after:c.type==='audio'&&c.loop?'ループ再生のため終了しません。次のキューは自動では実行されません。':'このキューが終わったら、次のキューを実行します。'}[c.next];
+  if(c.type==='fade'||c.type==='stop'){const opts=show.cues.filter(x=>x.type==='audio'&&x.id!==c.id),found=opts.some(x=>x.id===c.target);
+    $('#qTarget').innerHTML=(c.type==='stop'?'<option value="">すべての音(パッドを含む)</option>':'<option value="">(選択してください)</option>')+(c.target&&!found?`<option value="${esc(c.target)}">(削除されたキュー)</option>`:'')+opts.map(x=>`<option value="${esc(x.id)}">${esc(x.num?x.num+'  ':'')}${esc(x.name||dispName(x))}</option>`).join('');
+    $('#qTarget').value=c.target;$('#qTimeL').firstChild.textContent=c.type==='stop'?'フェードアウト(秒)':'フェード時間(秒)';$('#qTime').value=c.time;
+    $('#qFStop').checked=!!c.fstop;$('#qTo').value=c.to;$('#qToOut').textContent=c.to+'%('+dB(c.to)+')';$('#qToRow').classList.toggle('dim',!!c.fstop)}
+  if(c.type==='audio'){const o=[];show.banks.forEach((B,b)=>B.pads.forEach((p,i)=>{if(p&&p.audio)o.push(`<option value="${b}-${i}">${esc(B.name)}${i+1}  ${esc(p.name||'(無題)')}</option>`)}));
+    document.querySelectorAll('.qfp').forEach(s=>{s.innerHTML='<option value="">パッドの音を使う…</option>'+o.join('');s.value=''})}
+  $('#qNeed').style.display=c.type==='audio'&&!c.audio?'':'none'}
+const qedit=fn=>{const c=editKey&&editKey.startsWith('q:')&&padAt(editKey);if(!c)return;fn(c);save();renderCues();fillEditor()};
+$('#qNum').addEventListener('change',e=>qedit(c=>c.num=e.target.value.trim().slice(0,8)));
+$('#qPre').addEventListener('change',e=>qedit(c=>c.pre=num(e.target.value,0,600)));
+$('#qNote').addEventListener('input',e=>{const c=editKey&&editKey.startsWith('q:')&&padAt(editKey);if(!c)return;c.note=e.target.value.slice(0,80);save();renderCues()});
+$('#qNext').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)qedit(c=>c.next=v)});
+$('#qTarget').addEventListener('change',e=>qedit(c=>c.target=e.target.value));
+$('#qTime').addEventListener('change',e=>qedit(c=>c.time=num(e.target.value,0,120)));
+$('#qFStop').addEventListener('change',e=>qedit(c=>c.fstop=e.target.checked));
+$('#qTo').addEventListener('input',e=>{const c=editKey&&editKey.startsWith('q:')&&padAt(editKey);if(!c)return;c.to=+e.target.value;$('#qToOut').textContent=c.to+'%('+dB(c.to)+')';save();renderCues()});
+$('#qRunOne').addEventListener('click',()=>{const c=editKey&&padAt(editKey);if(c&&c.type)fireCue(c)});
+$('#qPick').addEventListener('click',()=>$('#eReplace').click());$('#qRecB').addEventListener('click',()=>$('#eRec').click());
+document.querySelectorAll('.qfp').forEach(s=>s.addEventListener('change',e=>{const p=padAt(e.target.value);if(!p)return;qedit(c=>{Object.assign(c,{audio:p.audio,file:p.file,start:p.start,end:p.end,loop:p.loop,fin:p.fin,fout:p.fout,finOn:p.finOn,foutOn:p.foutOn,vol:p.vol,color:p.color});if(!c.name)c.name=p.name});gc();toast('パッドの音と設定をコピーしました')}));
+$('#qDup').addEventListener('click',()=>{const c=editKey&&padAt(editKey);if(!c||!c.type)return;const d=newCue(Object.assign(JSON.parse(JSON.stringify(c)),{id:uid(),num:nextNum()}));show.cues.splice(cueIdx(c.id)+1,0,d);save();openEditor('q:'+d.id);toast('複製しました')});
+$('#qDel').addEventListener('click',async()=>{const c=editKey&&padAt(editKey);if(!c||!c.type)return;if(!await ask(`キュー「${c.num} ${dispName(c)}」を削除しますか?`,'削除'))return;
+  voices.filter(v=>v.key==='q:'+c.id).forEach(v=>stopVoice(v,0));qCancel(c.id);const i=cueIdx(c.id);show.cues.splice(i,1);if(qph>i)qph--;save();gc();closeSheets();toast('削除しました')});
+function setView(v){scr=v==='cues'?'cues':'pads';document.body.dataset.view=scr;segSet('viewSeg',scr);closeSheets();renderCues()}
+$('#viewSeg').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)setView(v)});
+$('#sStart').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;show.startView=v;segSet('sStart',v);save()});
+$('#qGo').addEventListener('click',qGo);
+$('#qUp').addEventListener('click',()=>qMove(-1));$('#qDown').addEventListener('click',()=>qMove(1));
+document.querySelector('.qtools').addEventListener('click',e=>{const t=e.target.closest('[data-add]');if(!t)return;
+  const sel=editKey&&editKey.startsWith('q:')?editKey.slice(2):null;const c=insCue(t.dataset.add,sel);openEditor('q:'+c.id);scrollSel()});
+const scrollSel=()=>{const el=$('#qList').querySelector('.qrow.sel');if(el)el.scrollIntoView({block:'nearest'})};
+$('#qRun').addEventListener('click',e=>{const s=e.target.closest('[data-qs]'),p=e.target.closest('[data-qp]');
+  if(s){const c=cueById(s.dataset.qs);voices.filter(v=>v.key==='q:'+s.dataset.qs&&!v.stopping).forEach(v=>stopVoice(v,c?Math.max(0.05,FO(c)):0.05));tick()}
+  if(p)qCancel(p.dataset.qp)});
+$('#qList').addEventListener('click',e=>{const el=e.target.closest('.qrow');if(!el||performance.now()<noClick)return;qph=+el.dataset.i;if(mode==='edit')openEditor('q:'+el.dataset.q);else renderCues()});
+$('#qList').addEventListener('pointerdown',e=>{if(mode!=='edit'||e.button>0)return;const h=e.target.closest('.qh');if(!h)return;e.preventDefault();const el=h.closest('.qrow');qd={id:el.dataset.q,pid:e.pointerId,to:null};el.classList.add('moving')});
+document.addEventListener('pointermove',e=>{if(!qd||e.pointerId!==qd.pid)return;e.preventDefault();document.querySelectorAll('.drop-t,.drop-b').forEach(x=>x.classList.remove('drop-t','drop-b'));
+  const L=$('#qList'),lr=L.getBoundingClientRect();if(e.clientY<lr.top+36)L.scrollTop-=14;else if(e.clientY>lr.bottom-36)L.scrollTop+=14;
+  const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('.qrow');if(!t){qd.to=null;return}const r=t.getBoundingClientRect(),below=e.clientY>r.top+r.height/2;t.classList.add(below?'drop-b':'drop-t');qd.to={id:t.dataset.q,below}},{passive:false});
+const qEnd=e=>{if(!qd||e.pointerId!==qd.pid)return;const d=qd;qd=null;document.querySelectorAll('.drop-t,.drop-b,.qrow.moving').forEach(x=>x.classList.remove('drop-t','drop-b','moving'));
+  if(e.type==='pointercancel'||!d.to)return;noClick=performance.now()+300;if(d.to.id===d.id)return;
+  const cur=show.cues[qph],[c]=show.cues.splice(cueIdx(d.id),1);show.cues.splice(cueIdx(d.to.id)+(d.to.below?1:0),0,c);qph=cur?cueIdx(cur.id):show.cues.length;save();renderCues()};
+document.addEventListener('pointerup',qEnd);document.addEventListener('pointercancel',qEnd);
 /* ---------- offline (service worker) ---------- */
 const offMsg=t=>{const e=$('#sOffline');if(e)e.textContent=t};
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){
@@ -799,6 +1009,11 @@ async function makeDemo(){
   P[5]=F('wind',{name:'風',color:COLORS[5]});
   P[6]=F('bgm',{name:'BGM',color:COLORS[7]});
   P[7]=F('bgm',{name:'BGM 後半だけ',color:COLORS[1],start:4});
+  const Q=(k,o)=>newCue(Object.assign({id:uid()},k?{type:'audio',audio:ids[k],file:'サンプル_'+k+'.wav(内蔵サンプル)'}:{},o));
+  const qb=Q('bgm',{num:'1',name:'客入れBGM',note:'開場したら',loop:true,finOn:true,fin:2,color:COLORS[7]}),qp=Q('phone',{num:'4',name:'電話のベル',note:'「誰も来ないね」のあと',color:COLORS[2]}),qw=Q('wind',{num:'7',name:'風',note:'',loop:true,finOn:true,fin:3,color:COLORS[5]});
+  show.cues=[qb,Q(null,{type:'fade',num:'2',target:qb.id,time:3,fstop:true,next:'after',note:'開演5分前の合図で',color:COLORS[4]}),Q('buzzer',{num:'3',name:'開演ブザー',color:COLORS[0]}),qp,
+    Q(null,{type:'stop',num:'5',target:qp.id,time:0,note:'受話器を取ったら',color:COLORS[0]}),Q('thunder',{num:'6',name:'雷',note:'暗転と同時に',next:'with',color:COLORS[6]}),qw,
+    Q(null,{type:'fade',num:'8',target:qw.id,time:4,fstop:false,to:40,note:'セリフが始まったら',color:COLORS[4]}),Q(null,{type:'stop',num:'9',time:3,note:'終演',color:COLORS[0]})];
   save();gc();
 }
 
@@ -807,7 +1022,7 @@ async function makeDemo(){
   await openDB();
   let saved=null;try{const j=await dbGet('kv','show');if(j)saved=JSON.parse(j)}catch(e){}
   if(saved){show=normalize(saved);renderAll();loadAll()}else{show=blankShow();renderAll();await makeDemo();renderAll()}
-  setMode('live');
+  setMode('live');setView(show.startView);
 })();
 }
 </script>
