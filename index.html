@@ -644,7 +644,7 @@ function recUI(){
   segSet('rType',REC.type);$('#rTypeNote').textContent=TYPE_NOTE[REC.type];
   $('#rGain').value=REC.gain;$('#rGainOut').textContent=(REC.gain>0?'+':'')+REC.gain+' dB';
   const has=!!REC.take,live=!!REC.stream;
-  $('#rRec').disabled=REC.on||!live;$('#rStop').disabled=!REC.on;$('#rPlay').disabled=!has||REC.on;$('#rRetake').disabled=!has||REC.on;$('#rUse').disabled=!has||REC.on;
+  $('#rRec').disabled=REC.on;$('#rRec').textContent=live?'● 録音開始':'マイクを有効にする';$('#rStop').disabled=!REC.on;$('#rPlay').disabled=!has||REC.on;$('#rRetake').disabled=!has||REC.on;$('#rUse').disabled=!has||REC.on;
   $('#rType').querySelectorAll('button').forEach(b=>b.disabled=REC.on);$('#rDev').disabled=REC.on;
   $('#rSt').classList.toggle('on',REC.on);
 }
@@ -666,7 +666,7 @@ async function recStream(){
   try{st=await navigator.mediaDevices.getUserMedia({audio:c})}
   catch(e){
     if(REC.dev&&(e.name==='OverconstrainedError'||e.name==='NotFoundError')){REC.dev='';return recStream()}
-    recMsg(e.name==='NotAllowedError'||e.name==='SecurityError'?'マイクの使用が許可されていません。ブラウザの設定で、このページのマイクを許可してください。(Claudeの画面内では使用できません)':e.name==='NotFoundError'?'入力デバイスが見つかりません。接続を確認してください。':'入力を開始できませんでした('+e.name+')');recUI();return}
+    recMsg(e.name==='NotAllowedError'||e.name==='SecurityError'?'マイクの使用が許可されていません。端末の設定でブラウザ(SafariやChrome)のマイクを許可してから、「マイクを有効にする」を押してください。':e.name==='NotFoundError'?'入力デバイスが見つかりません。接続を確認してください。':'入力を開始できませんでした('+e.name+')');recUI();return}
   if(!$('#recDlg').classList.contains('on')){st.getTracks().forEach(t=>t.stop());return}
   REC.stream=st;const tr=st.getAudioTracks()[0],set=tr.getSettings?tr.getSettings():{};
   REC.ch=line&&(set.channelCount||2)>=2?2:1;
@@ -723,7 +723,7 @@ function recLoop(){
     REC.raf=requestAnimationFrame(frame)};
   frame();
 }
-function recStart(){if(!REC.stream)return;recPrevStop();REC.chunks=[];REC.frames=0;REC.take=null;REC.on=true;unlock();recMsg('録音中… 最長'+RMAX/60+'分');recUI()}
+function recStart(){if(!REC.stream){recStream();return}recPrevStop();REC.chunks=[];REC.frames=0;REC.take=null;REC.on=true;unlock();recMsg('録音中… 最長'+RMAX/60+'分');recUI()}
 function recStop(){if(!REC.on)return;REC.on=false;
   const n=REC.frames,ch=REC.ch,rate=ctx.sampleRate;if(n<rate*0.1){REC.chunks=[];recMsg('録音が短すぎます');recUI();return}
   const ab=new ArrayBuffer(44+n*ch*2),dv=new DataView(ab),w=(o,t)=>{for(let i=0;i<t.length;i++)dv.setUint8(o+i,t.charCodeAt(i))};
