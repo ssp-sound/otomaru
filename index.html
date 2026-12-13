@@ -13,18 +13,18 @@
 <meta name="apple-mobile-web-app-title" content="おとまる">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday tool for students in a dark theatre booth: friendly, calm, big targets
    IDEA a pad sampler box sitting on the sound desk, rubber pads that light up while they sound
    PICTURE the 4x4 pad grid itself: each pad shows its mini waveform, progress and remaining time
    COLOUR booth night #14121b (fixed, the booth is dark), panel #201d2a, 8 pad colours, red stop
-   TYPE M PLUS Rounded 1c (round = まる)
+   TYPE BIZ UDPGothic (plain, legible, business-tool tone)
    LAYOUT header (logo, banks, mode) / pad grid fills the screen / footer (volume, all stop); editor = right panel ≥900px, bottom sheet below */
 :root{color-scheme:dark;--bg:#14121b;--panel:#201d2a;--panel2:#2a2637;--line:#3b3549;--ink:#f5f1fb;--mute:#aaa3ba;--stop:#ff4d5e;--acc:#ffd84a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "BIZ UDPGothic","Hiragino Sans","Yu Gothic UI",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -154,7 +154,7 @@ footer{gap:8px}
 #rRec{background:var(--stop);border-color:var(--stop);color:#fff}
 #rGainOut{white-space:nowrap;width:5.5em;text-align:right;font-variant-numeric:tabular-nums}
 /* cue list */
-#cues{grid-area:g;display:none;flex-direction:column;gap:10px;padding:10px max(16px,2vw);min-height:0}
+#cues{grid-area:g;display:none;flex-direction:column;gap:10px;padding:10px max(16px,2vw);min-height:0;overflow:hidden}
 body[data-view=cues] #cues{display:flex}
 body[data-view=cues] #grid,body[data-view=cues] .banks,body[data-view=cues] .hint{display:none!important}
 #viewSeg button.on{background:var(--ink);color:var(--bg);box-shadow:none}
@@ -170,36 +170,62 @@ body[data-view=cues] #grid,body[data-view=cues] .banks,body[data-view=cues] .hin
 #qGo small{display:block;font-size:12px;font-weight:700}
 .qnav{display:flex;flex-direction:column;gap:6px}.qnav .ibtn{flex:1;width:52px;padding:0;height:auto}
 .qrun{display:flex;gap:6px;flex-wrap:wrap}
-.qrun:empty{display:none}
+.qrun{min-height:38px}
+.qrun:empty::before{content:"再生中のキューはここに表示されます";align-self:center;font-size:13px;color:var(--mute)}
+@media (max-width:600px){.qrun:empty{display:none}}
 .qchip{--c:#5fd07a;display:flex;align-items:center;gap:8px;padding:3px 3px 3px 12px;border-radius:12px;background:var(--panel2);border:2px solid var(--c);font-weight:700;font-size:14px;max-width:100%}
 .qchip .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .qchip .t{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
 .qchip button{width:40px;height:34px;border:0;border-radius:9px;background:var(--panel);font-weight:800}
+.qchip .mwb{position:relative;flex:none;width:140px;height:28px;border-radius:6px;background:var(--bg);overflow:hidden}
+.qchip .mw{position:absolute;inset:0;width:100%;height:100%}
+.qchip .pg{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.16);border-right:2px solid #fff}
 .qtools{display:none;gap:6px;flex-wrap:wrap;align-items:center}
-body[data-mode=edit] .qtools{display:flex}
-body[data-mode=edit] .qnext{display:none}
+body[data-view=cues] .qtools{display:flex}
+body[data-view=cues] #modeSeg{display:none}
 .qtools .ibtn{flex:0 1 auto}
-#qList{flex:1;min-height:0;overflow-y:auto;border:2px solid var(--line);border-radius:14px;background:var(--panel)}
-.qrow{--c:#888;position:relative;display:grid;grid-template-columns:28px 3.2em 5.4em minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;min-height:54px;padding:6px 12px 6px 6px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;overflow:hidden;touch-action:manipulation}
-.qrow::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+#qList{flex:1;min-height:110px;overflow-y:auto;border:2px solid var(--line);border-radius:14px;background:var(--panel)}
+.qrow{--c:#888;position:relative;display:block;width:100%;padding:0;border:0;border-bottom:1px solid var(--line);background:var(--stop);text-align:left;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.qrow::after{content:"削除";position:absolute;right:18px;top:50%;transform:translateY(-50%);color:#fff;font-weight:700}
+.qin{position:relative;z-index:1;display:grid;grid-template-columns:28px 3.8em 5.4em minmax(0,1fr) auto;align-items:center;gap:8px;min-height:54px;padding:6px 12px 6px 6px;background:var(--panel);transition:transform .18s}
+.qrow.swiping .qin{transition:none}
+.qin::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
 .qrow .qp{position:absolute;left:0;top:0;bottom:0;width:0;background:color-mix(in srgb,var(--c) 24%,transparent);pointer-events:none}
-.qrow>span{position:relative}
-.qrow .ph{display:block;color:var(--acc);font-size:15px;text-align:center}
-.qrow .no{font-weight:800;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qin>span{position:relative}
+.qrow .no{font-weight:700;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .qrow .ty{font-size:12px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--panel2);color:var(--mute);justify-self:start;white-space:nowrap}
 .qrow .nm2{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.qrow .nt{display:block;font-size:12px;color:#d9cf9f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.qrow .nt{display:block;font-size:12px;color:#d9cf9f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}
 .qrow .ex{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.qrow.cur{background:color-mix(in srgb,var(--acc) 13%,transparent)}
+.qrow.cur .qin{background:color-mix(in srgb,var(--acc) 13%,var(--panel))}
 .qrow.cur .no{color:var(--acc)}
-.qrow.sel{outline:3px solid var(--acc);outline-offset:-3px}
-.qrow.on .ex{color:var(--ink);font-weight:800}
+.qrow.cur .no::before{content:"▶ "}
+.qrow.sel .qin{outline:3px solid var(--acc);outline-offset:-3px}
+.qrow.on .ex{color:var(--ink);font-weight:700}
 .qrow.cont{border-bottom:1px dashed var(--mute)}
-.qh{display:none;cursor:grab;touch-action:none;color:var(--mute);text-align:center;font-size:20px;line-height:40px}
-body[data-mode=edit] .qh{display:block}
-body[data-mode=edit] .qrow .ph{display:none}
-.qrow.drop-b{box-shadow:inset 0 -3px 0 var(--acc)}.qrow.drop-t{box-shadow:inset 0 3px 0 var(--acc)}
+.qh{display:block;cursor:grab;touch-action:none;color:var(--mute);text-align:center;font-size:20px;line-height:40px}
+.qrow.drop-b .qin{box-shadow:inset 0 -3px 0 var(--acc)}.qrow.drop-t .qin{box-shadow:inset 0 3px 0 var(--acc)}
 .qrow.moving{opacity:.35}
+#cmenu{position:fixed;z-index:45;min-width:230px;max-width:calc(100vw - 16px);background:var(--panel2);border:2px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+#cmenu[hidden]{display:none}
+#cmenu>button{display:block;width:100%;min-height:40px;padding:0 12px;border:0;border-radius:8px;background:transparent;text-align:left;font-weight:700}
+#cmenu>button:hover,#cmenu>button:focus-visible{background:var(--panel)}
+#cmenu>button.danger{color:#ffb3bb}
+#cmenu hr{border:0;border-top:1px solid var(--line);margin:5px 4px}
+#cmenu .cmr{display:flex;align-items:center;gap:4px;padding:2px 4px 2px 12px}
+#cmenu .cmr b{flex:1;font-size:13px;color:var(--mute);white-space:nowrap}
+#cmenu .cmr button{min-height:36px;padding:0 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:13px;font-weight:700}
+.ic{width:44px;padding:0;font-size:20px}
+#editor.dock{position:relative;inset:auto;z-index:auto;width:auto;max-height:none;height:auto;flex:0 1 clamp(240px,40vh,480px);min-height:150px;transform:none;transition:none;box-shadow:none;border:2px solid var(--line);border-radius:14px;padding:12px 16px;display:none}
+#editor.dock.open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:0 22px;align-content:start}
+#editor.dock>*{grid-column:1}
+#editor.dock>.shead{grid-column:1/-1;margin-bottom:4px}
+#editor.dock>#eAud{grid-column:2;grid-row:2/span 8}
+#editor.dock:not([data-kind=audio]){grid-template-columns:minmax(0,1fr)}
+#editor.dock .wavebox{height:150px}
+#editor.dock #eWide{display:none}
+#editor.dock .f{margin:10px 0}
+@media (max-width:899px){#editor.dock.open{grid-template-columns:minmax(0,1fr)}#editor.dock>#eAud{grid-column:1;grid-row:auto}}
 .qempty{padding:28px 20px;color:var(--mute);text-align:center}
 #editor[data-kind=fade] .aonly,#editor[data-kind=stop] .aonly,#editor[data-kind=memo] .aonly{display:none}
 #editor:not([data-kind=pad]) .ponly{display:none}
@@ -214,7 +240,11 @@ body[data-mode=edit] .qrow .ph{display:none}
 .brk{display:block;flex-basis:100%;height:0;order:2}
 #viewSeg{order:3}
 .banks{order:4;flex:1;width:auto}
-.qrow{grid-template-columns:22px 2.8em minmax(0,1fr) auto;gap:6px;padding-right:8px}
+.qin{grid-template-columns:22px 2.6em minmax(0,1fr);grid-template-rows:auto auto;gap:0 6px;row-gap:2px;padding:7px 10px 7px 6px;min-height:58px}.qin>.qh,.qin>.no{grid-row:1 / span 2}.qrow .nm2{grid-column:3;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3;font-size:16px;overflow-wrap:anywhere}.qrow .nt{display:none}.qrow .ex{grid-column:3;grid-row:2;text-align:left;font-size:12px}.qrow .ex:empty{display:none}
+.qtools .small{display:none}
+.qtools .ibtn{height:40px;padding:0 10px}
+#qList{flex:1.5 1 0;min-height:140px}
+#editor.dock{flex:1 1 0;padding:10px 12px}
 .qrow .ty{display:none}
 .qnav{display:none}
 #qGo{width:112px;font-size:28px}
@@ -231,13 +261,14 @@ body[data-mode=edit] .qrow .ph{display:none}
   <div class="seg" id="viewSeg" role="group" aria-label="画面"><button data-v="pads">パッド</button><button data-v="cues">キュー</button></div>
   <div class="banks" id="banks"></div>
   <div class="seg" id="modeSeg" role="group" aria-label="モード"><button data-v="live">本番</button><button data-v="edit">編集</button></div>
+  <button class="ibtn ic" id="undoB" title="元に戻す(⌘Z / Ctrl+Z)" aria-label="元に戻す" disabled>↶</button><button class="ibtn ic" id="redoB" title="やり直す(⌘⇧Z / Ctrl+Y)" aria-label="やり直す" disabled>↷</button>
   <button class="ibtn" id="openSet">設定</button>
 </header>
-<div class="hint">編集モード:パッドをクリックで設定を開きます。パッドをドラッグで移動、音声ファイルをドロップで読み込み。</div>
+<div class="hint">編集モード:パッドをクリックで設定を開きます。ドラッグで移動、音声ファイルをドロップで読み込み、右クリック(長押し)でメニュー。</div>
 <main id="grid"></main>
 <section id="cues" aria-label="キューリスト">
   <div class="qnext"><div class="qinfo" id="qInfo"></div><div class="qnav"><button class="ibtn" id="qUp" aria-label="前のキューへ">▲</button><button class="ibtn" id="qDown" aria-label="次のキューへ">▼</button></div><button id="qGo">GO<small>Space</small></button></div>
-  <div class="qtools"><button class="ibtn" data-add="audio">+ 音</button><button class="ibtn" data-add="fade">+ フェード</button><button class="ibtn" data-add="stop">+ 停止</button><button class="ibtn" data-add="memo">+ メモ</button><span class="small">選択中のキューの下に追加します。行をクリックで設定、左端の ≡ をドラッグで並べ替え。</span></div>
+  <div class="qtools"><button class="ibtn" data-add="audio">+ 音</button><button class="ibtn" data-add="fade">+ フェード</button><button class="ibtn" data-add="stop">+ 停止</button><button class="ibtn" data-add="memo">+ メモ</button><span class="small">選択中のキューの下に追加します。右クリック(長押し)でメニュー、≡ をドラッグで並べ替え、Delete または左へスワイプで削除。</span></div>
   <div class="qrun" id="qRun"></div>
   <div id="qList" role="list"></div>
 </section>
@@ -268,7 +299,7 @@ body[data-mode=edit] .qrow .ph{display:none}
     </div>
     <div class="row nota" style="margin-top:10px"><button class="ibtn play" id="qRunOne">▶ このキューを実行</button></div>
   </div>
-  <div class="aonly">
+  <div class="aonly" id="eAud">
   <div class="f"><b>波形</b>
     <div class="wavebox" id="eWaveBox"><canvas id="eWave"></canvas></div>
     <div class="row" style="margin-top:8px"><button class="ibtn sq" id="zOut" aria-label="縮小">−</button><button class="ibtn sq" id="zIn" aria-label="拡大">+</button><button class="ibtn" id="zAll">全体</button><button class="ibtn" id="zS">開始位置へ</button><button class="ibtn" id="zE">終了位置へ</button><button class="ibtn" id="eWide">パネルを広げる</button></div>
@@ -297,16 +328,17 @@ body[data-mode=edit] .qrow .ph{display:none}
 </aside>
 
 <aside class="sheet" id="settings" aria-label="設定">
-  <div class="shead"><h2 style="flex:1">設定</h2><button class="ibtn" id="sClose">閉じる</button></div>
+  <div class="shead"><h2 style="flex:1">設定 <span class="small" style="font-weight:400">Ver 0.8</span></h2><button class="ibtn" id="sClose">閉じる</button></div>
   <div class="f"><b>起動時に開く画面</b><div class="seg" id="sStart"><button data-v="pads">パッド</button><button data-v="cues">キュー</button></div></div>
   <div class="f"><b>バンク名</b><div class="two" id="bankNames"></div></div>
   <div class="f"><b>ショーファイル(パッド・キューの設定と音声をまとめたファイル)</b>
     <div class="row"><button class="ibtn" id="exportBtn">書き出し</button><button class="ibtn" id="importBtn">読み込み</button></div>
     <p class="small">zip形式で書き出します。読み込むと、別の端末でも同じパッド構成で使用できます。</p></div>
-  <div class="f"><b>キーボード</b><p class="small" style="margin:0">初期設定は 1 2 3 4 / Q W E R / A S D F / Z X C V。パッドごとに変更できます(Space、F1〜F12も可)。Esc:全停止 / ← →:バンク切り替え。<br>キュー画面:Space で GO / ↑ ↓ で次のキューを選択 / Esc で全停止。</p></div>
+  <div class="f"><b>キーボード</b><p class="small" style="margin:0">初期設定は 1 2 3 4 / Q W E R / A S D F / Z X C V。パッドごとに変更できます(Space、F1〜F12も可)。Esc:全停止 / ← →:バンク切り替え。<br>キュー画面:Space で GO / ↑ ↓ でキューを選択 / Delete で削除 / Esc で全停止。<br>共通:⌘Z(Ctrl+Z)で元に戻す / ⌘⇧Z(Ctrl+Y)でやり直す / 右クリック(スマホは長押し)でメニュー。</p></div>
   <div class="f"><b>オフライン</b><p class="small" id="sOffline" style="margin:0">確認中…</p></div>
   <div class="f"><b>初期化</b><div class="row"><button class="ibtn danger" id="resetBtn">サンプル状態に初期化</button></div>
     <p class="small">Aバンクの音は、おとまる内で生成したサンプル音です。パッドと音声はこのブラウザ内に保存されます。</p></div>
+  <div class="f"><b>バージョン</b><p class="small" style="margin:0">Ver 0.8(2026年12月13日)</p></div>
 </aside>
 
 <div class="dlg" id="recDlg"><div class="box">
@@ -324,6 +356,7 @@ body[data-mode=edit] .qrow .ph{display:none}
   <div class="row" style="margin-top:14px"><button class="ibtn" id="rCancel">キャンセル</button><button class="ibtn play" id="rUse">パッドに入れる</button></div>
 </div></div>
 <div class="dlg" id="dlg"><div class="box"><p id="dlgMsg"></p><div class="row"><button class="ibtn" id="dlgNo">キャンセル</button><button class="ibtn danger" id="dlgOk">OK</button></div></div></div>
+<div id="cmenu" role="menu" hidden></div>
 <div id="toast" role="status"></div>
 <input type="file" id="fileIn" multiple hidden accept="audio/*,video/*,.wav,.mp3,.m4a,.aac,.mp4,.m4v,.mov,.ogg,.oga,.opus,.flac,.aif,.aiff,.aifc,.caf,.webm">
 <input type="file" id="impIn" hidden accept=".zip,application/zip">
@@ -369,9 +402,16 @@ const normalize=s=>{const n=blankShow();if(!s||!Array.isArray(s.banks))return n;
 const keyOf=(b,i)=>{const p=show.banks[b].pads[i];return p&&p.key!=null?p.key:KEYS[i]};
 function assignKey(k){const[b,i]=editKey.split('-').map(Number),P=show.banks[b].pads;P.forEach((q,j)=>{if(q&&j!==i&&keyOf(b,j)===k)q.key=''});P[i].key=k===KEYS[i]?null:k;save();renderPads();fillEditor()}
 const padAt=k=>{if(!k)return null;if(k.startsWith('q:'))return show.cues.find(c=>c.id===k.slice(2))||null;const[b,i]=k.split('-').map(Number);return show.banks[b]?.pads[i]||null};
-let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>dbPut('kv','show',JSON.stringify(show)),300)};
+/* save + undo history: each committed change keeps the previous state (master volume excluded) */
+let saveT=0,undoS=[],redoS=[],lastJ=null;
+const snapJ=()=>JSON.stringify(Object.assign({},show,{master:0}));
+function commit(){clearTimeout(saveT);saveT=0;if(!show)return;const j=snapJ();if(lastJ!=null&&j!==lastJ){undoS.push(lastJ);if(undoS.length>80)undoS.shift();redoS=[]}lastJ=j;dbPut('kv','show',JSON.stringify(show));updUndo()}
+const save=()=>{clearTimeout(saveT);saveT=setTimeout(commit,300);updUndo()};
+const updUndo=()=>{const u=$('#undoB'),r=$('#redoB');if(u)u.disabled=!undoS.length&&!saveT;if(r)r.disabled=!redoS.length};
+const resetUndo=()=>{clearTimeout(saveT);saveT=0;undoS=[];redoS=[];lastJ=show?snapJ():null;if(show)dbPut('kv','show',JSON.stringify(show));updUndo()};
 const referenced=()=>new Set([...show.banks.flatMap(B=>B.pads.filter(Boolean).map(p=>p.audio)),...show.cues.filter(c=>c.type==='audio'&&c.audio).map(c=>c.audio)]);
-let gcT;const gc=()=>{clearTimeout(gcT);gcT=setTimeout(async()=>{const r=referenced();for(const k of await dbKeys('audio'))if(!r.has(k)){await dbDel('audio',k);bufs.delete(k);peaks.delete(k)}},1500)};
+const keepSet=()=>{const r=referenced();for(const j of [...undoS,...redoS])for(const m of j.matchAll(/"audio":"([^"]+)"/g))r.add(m[1]);return r};
+let gcT;const gc=()=>{clearTimeout(gcT);gcT=setTimeout(async()=>{const r=keepSet();for(const k of await dbKeys('audio'))if(!r.has(k)){await dbDel('audio',k);bufs.delete(k);peaks.delete(k)}},1500)};
 
 /* ---------- audio engine ---------- */
 const AC=window.AudioContext||window.webkitAudioContext;
@@ -508,9 +548,9 @@ function drawWave(cv,id,o){
     const inside=o.s==null||(t2>=o.s&&t<=o.e);c.fillStyle=inside?o.col:o.dim;
     if(o.mid){const h=Math.max(1,Math.min(1,m)*H*0.44);c.fillRect(x,H/2-h,1,h*2)}else{const h=Math.max(1,Math.min(1,m)*H*0.9);c.fillRect(x,H-h,1,h)}}
   if(o.mid){const X=t=>(t-v0)/(v1-v0)*W;
-    [[o.s,'開始'],[o.e,'終了']].forEach(([t,l],k)=>{const x=X(t);if(x<-20||x>W+20)return;c.fillStyle='#ffd84a';c.fillRect(x-1.5,0,3,H);c.beginPath();c.roundRect?c.roundRect(k?x-38:x,0,38,20,4):c.rect(k?x-38:x,0,38,20);c.fill();c.fillStyle='#2a2108';c.font='700 12px "M PLUS Rounded 1c",sans-serif';c.fillText(l,(k?x-38:x)+7,14)});
+    [[o.s,'開始'],[o.e,'終了']].forEach(([t,l],k)=>{const x=X(t);if(x<-20||x>W+20)return;c.fillStyle='#ffd84a';c.fillRect(x-1.5,0,3,H);c.beginPath();c.roundRect?c.roundRect(k?x-38:x,0,38,20,4):c.rect(k?x-38:x,0,38,20);c.fill();c.fillStyle='#2a2108';c.font='700 12px "BIZ UDPGothic",sans-serif';c.fillText(l,(k?x-38:x)+7,14)});
     if(o.ph!=null){const x=X(o.ph);c.fillStyle='#fff';c.fillRect(x-1,0,2,H)}
-    c.fillStyle='rgba(255,255,255,.7)';c.font='600 12px "M PLUS Rounded 1c",sans-serif';c.fillText(fmt(v0,1),4,H-6);const r=fmt(v1,1);c.fillText(r,W-4-c.measureText(r).width,H-6)}
+    c.fillStyle='rgba(255,255,255,.7)';c.font='600 12px "BIZ UDPGothic",sans-serif';c.fillText(fmt(v0,1),4,H-6);const r=fmt(v1,1);c.fillText(r,W-4-c.measureText(r).width,H-6)}
 }
 function drawPadWaves(){document.querySelectorAll('.pad[data-k]').forEach(el=>{const p=padAt(el.dataset.k),buf=p&&bufs.get(p.audio);if(!buf)return;const[s,e]=segOf(p,buf);drawWave(el.querySelector('.wf'),p.audio,{v0:s,v1:e,col:p.color})})}
 
@@ -537,7 +577,9 @@ function frame(){
     const p=pos(v);pr.style.width=Math.min(100,(p-v.s)/(v.e-v.s)*100)+'%';el.classList.add('on');el.classList.toggle('fading',v.stopping);
     tm.textContent=v.loop?'↻ '+fmt(p-v.s):'−'+fmt(v.e-p)});
   document.querySelectorAll('.bank').forEach(el=>el.classList.toggle('live',voices.some(v=>!v.stopping&&v.key.startsWith(el.dataset.b+'-'))));
-  if(editKey){const v=latest.get(editKey);drawEditor(v&&!v.stopping?pos(v):null)}
+  if(editKey){const v=latest.get(editKey),ph=v&&!v.stopping?pos(v):null;
+    if(ph!=null&&vw){const p=padAt(editKey),b=p&&bufs.get(p.audio),L=vw[1]-vw[0];if(b&&L<b.duration*0.98&&(ph>vw[1]-L*0.04||ph<vw[0]))vw=[ph-L*0.08,ph+L*0.92]}
+    drawEditor(ph)}
   frameCues(latest,pos);
   if(voices.length||qPend.length)tick();
 }
@@ -568,13 +610,13 @@ function drawEditor(ph){
   const fi=FI(p),fo=FO(p);
   if(fi>0||fo>0){const top=T+8,bot=H-RH-3,Y=g=>bot-(bot-top)*g;c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=2;c.beginPath();c.moveTo(X(s),Y(fi>0?0:1));c.lineTo(X(Math.min(s+fi,e)),Y(1));
     if(p.loop||fo<=0)c.lineTo(X(e),Y(1));else{c.lineTo(X(Math.max(s+fi,e-fo)),Y(1));c.lineTo(X(e),Y(0))}c.stroke()}
-  c.font='700 12px "M PLUS Rounded 1c",sans-serif';
+  c.font='700 12px "BIZ UDPGothic",sans-serif';
   const LB=H-RH-20;[[s,'START'],[e,'END']].forEach(([t,l],k)=>{const x=X(t);if(x<-60||x>W+60)return;c.fillStyle='#ffd84a';c.fillRect(x-1.5,0,3,H-RH);const bw=k?36:48,bx=k?x-bw:x;c.beginPath();c.roundRect?c.roundRect(bx,LB,bw,20,4):c.rect(bx,LB,bw,20);c.fill();c.fillStyle='#2a2108';c.fillText(l,bx+6,LB+14)});
   fadeHX(p,buf,X).forEach(([x,on])=>{if(x<-10||x>W+10)return;c.beginPath();c.arc(x,T+8,6,0,Math.PI*2);c.fillStyle=on?'#fff':'rgba(255,255,255,.12)';c.fill();c.lineWidth=2;c.strokeStyle='#fff';c.stroke()});
   if(ph!=null&&ph>=v0&&ph<=v1){c.fillStyle='#fff';c.fillRect(X(ph)-1,0,2,H-RH)}
   c.fillStyle='rgba(255,255,255,.07)';c.fillRect(0,H-RH,W,RH);
   const steps=[0.001,0.002,0.005,0.01,0.02,0.05,0.1,0.2,0.5,1,2,5,10,15,30,60,120,300,600],st=steps.find(x=>x/(v1-v0)*W>=90)||1200,dec=st<0.01?3:st<0.1?2:st<1?1:0;
-  c.fillStyle='rgba(255,255,255,.75)';c.font='600 12px "M PLUS Rounded 1c",sans-serif';
+  c.fillStyle='rgba(255,255,255,.75)';c.font='600 12px "BIZ UDPGothic",sans-serif';
   for(let i=Math.ceil(v0/st-1e-9);i*st<=v1+1e-9;i++){const x=X(i*st);c.fillRect(x,H-RH,1,6);c.fillText(fmtT(i*st,dec),x+3,H-5)}
 }
 function fillEditor(){
@@ -593,7 +635,10 @@ function fillEditor(){
   $('#eKeySet').classList.toggle('wait',keyWait);$('#eKeySet').textContent=keyWait?'キー入力待ち…(Escで取消)':'割り当てる'}
   drawEditor(null);
 }
-function openEditor(k){editKey=k;vw=null;keyWait=false;closeSet();document.body.classList.add('sopen');$('#editor').classList.add('open');$('#backdrop').classList.toggle('on',innerWidth<900);fillEditor();renderPads()}
+function openEditor(k){if(editKey!==k)vw=null;editKey=k;keyWait=false;closeSet();const ed=$('#editor'),dock=scr==='cues'&&k.startsWith('q:');ed.classList.toggle('dock',dock);
+  if(dock){if(ed.parentNode!==$('#cues'))$('#cues').appendChild(ed);document.body.classList.remove('sopen');$('#backdrop').classList.remove('on');$('#eClose').textContent='隠す'}
+  else{if(ed.parentNode!==document.body)document.body.appendChild(ed);document.body.classList.add('sopen');$('#backdrop').classList.toggle('on',innerWidth<900);$('#eClose').textContent='閉じる'}
+  ed.classList.add('open');fillEditor();renderPads()}
 const closeSet=()=>$('#settings').classList.remove('open');
 function closeSheets(){editKey=null;keyWait=false;document.body.classList.remove('sopen');$('#editor').classList.remove('open');closeSet();$('#backdrop').classList.remove('on');renderPads()}
 const edit=fn=>{const p=padAt(editKey);if(!p)return;fn(p);save();renderPads();fillEditor()};
@@ -616,9 +661,9 @@ $('#ePlay').addEventListener('click',()=>{if(!editKey)return;if(!editKey.startsW
 $('#eTail').addEventListener('click',()=>{const p=padAt(editKey),b=p&&bufs.get(p.audio);if(!b)return;voices.filter(v=>v.key===editKey).forEach(v=>stopVoice(v,0.02));const[,e]=segOf(p,b);play(editKey,e-5)});
 $('#eStop').addEventListener('click',()=>voices.filter(v=>v.key===editKey).forEach(v=>stopVoice(v,0.05)));
 $('#eReplace').addEventListener('click',()=>{pendingKey=editKey;$('#fileIn').click()});
-$('#eClear').addEventListener('click',async()=>{const p=padAt(editKey);if(!p)return;if(!await ask(`「${p.name||'このパッド'}」をクリアしますか?`,'クリア'))return;
-  voices.filter(v=>v.key===editKey).forEach(v=>stopVoice(v,0));const[b,i]=editKey.split('-').map(Number);show.banks[b].pads[i]=null;save();gc();closeSheets();toast('クリアしました')});
-$('#eClose').addEventListener('click',closeSheets);$('#sClose').addEventListener('click',closeSheets);$('#backdrop').addEventListener('click',closeSheets);
+function clearPad(k){const p=padAt(k);if(!p||k.startsWith('q:'))return;voices.filter(v=>v.key===k).forEach(v=>stopVoice(v,0));const[b,i]=k.split('-').map(Number);show.banks[b].pads[i]=null;save();gc();if(editKey===k)closeSheets();else renderPads();toast(`「${p.name||'(無題)'}」をクリアしました(↶で元に戻せます)`)}
+$('#eClear').addEventListener('click',()=>{if(editKey)clearPad(editKey)});
+$('#eClose').addEventListener('click',()=>{if($('#editor').classList.contains('dock'))dockOff=true;closeSheets()});$('#sClose').addEventListener('click',closeSheets);$('#backdrop').addEventListener('click',closeSheets);
 const curView=()=>{const p=editKey&&padAt(editKey),b=p&&bufs.get(p.audio);return b?{p,b,v:viewRange(p,b)}:null};
 const zoomAt=(c,f)=>{const o=curView();if(!o)return;const[a,z]=o.v,L2=(z-a)*f,k=(c-a)/(z-a);vw=[c-k*L2,c-k*L2+L2];drawEditor(null)};
 const focusT=t=>{const o=curView();if(!o)return;const d=o.b.duration;let L2=o.v[1]-o.v[0];if(L2>=d*0.99)L2=Math.min(d,6);vw=[t-L2/2,t+L2/2];drawEditor(null)};
@@ -696,9 +741,9 @@ $('#impIn').addEventListener('change',async e=>{const f=e.target.files[0];e.targ
     const h=JSON.parse(new TextDecoder().decode(await z.get(jn)));if(h.app!=='otomaru')throw 0;
     if(!await ask(`現在のパッドとキューを「${f.name}」の内容に置き換えますか?`,'置き換える'))return;
     stopAll(true);toast('読み込み中…');for(const a of h.audio||[]){const b=await z.get(dir+a.path);if(b)await dbPut('audio',String(a.id),{name:String(a.name),mime:String(a.mime||''),bytes:b})}
-    show=normalize(h.show);bufs.clear();peaks.clear();bank=0;qph=0;save();gc();closeSheets();renderAll();loadAll();toast('読み込みました')}
+    show=normalize(h.show);bufs.clear();peaks.clear();bank=0;qph=0;resetUndo();gc();closeSheets();renderAll();loadAll();if(scr==='cues')selCue(0);toast('読み込みました')}
   catch(err){toast('おとまるのショーファイルではありません')}});
-$('#resetBtn').addEventListener('click',async()=>{if(!await ask('すべてのパッドとキューを消去して、サンプル状態に初期化しますか?(元に戻せません)','初期化'))return;stopAll(true);closeSheets();await makeDemo();bank=0;qph=0;renderAll();toast('初期化しました')});
+$('#resetBtn').addEventListener('click',async()=>{if(!await ask('すべてのパッドとキューを消去して、サンプル状態に初期化しますか?(元に戻せません)','初期化'))return;stopAll(true);closeSheets();await makeDemo();bank=0;qph=0;resetUndo();renderAll();if(scr==='cues')selCue(0);toast('初期化しました')});
 
 /* ---------- main controls ---------- */
 function setMode(m){mode=m;document.body.dataset.mode=m;segSet('modeSeg',m);if(m==='live')closeSheets();else renderPads()}
@@ -736,7 +781,7 @@ const endMove=e=>{if(!pd||e.pointerId!==pd.id)return;const d=pd;pd=null;if(!d.on
   if(pad){const to=pad.dataset.k||pad.dataset.e;if(to&&to!==d.from)movePad(d.from,to)}
   else if(bk){const b=+bk.dataset.b,i=show.banks[b].pads.findIndex(x=>!x);if(i<0)toast('移動先のバンクに空きパッドがありません');else if(b+'-'+i!==d.from)movePad(d.from,b+'-'+i)}};
 document.addEventListener('pointerup',endMove);document.addEventListener('pointercancel',endMove);
-grid.addEventListener('contextmenu',e=>{if(mode==='live')e.preventDefault()});
+grid.addEventListener('contextmenu',e=>{e.preventDefault();if(lastPT!=='mouse'&&mode==='live')return;const el=e.target.closest('.pad');if(el)padMenu(el,e.clientX,e.clientY)});
 $('#fileIn').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';if(pendingKey&&fs.length){const k=pendingKey;pendingKey=null;await addFiles(fs,k);if(mode==='edit'&&padAt(k)&&!editKey)openEditor(k)}});
 grid.addEventListener('dragover',e=>{e.preventDefault();grid.querySelectorAll('.drop').forEach(x=>x.classList.remove('drop'));e.target.closest('.pad')?.classList.add('drop')});
 grid.addEventListener('dragleave',e=>{if(!grid.contains(e.relatedTarget))grid.querySelectorAll('.drop').forEach(x=>x.classList.remove('drop'))});
@@ -745,7 +790,11 @@ document.addEventListener('dragover',e=>e.preventDefault());document.addEventLis
 document.addEventListener('keydown',e=>{
   if($('#recDlg').classList.contains('on')){if(e.key==='Escape'&&!$('#dlg').classList.contains('on')){e.preventDefault();recClose()}else if(e.key===' '&&!e.target.closest('input,select,button')){e.preventDefault();REC.on?recStop():recStart()}return}
   if(keyWait&&editKey){e.preventDefault();if(e.key==='Escape'){keyWait=false;fillEditor();return}const k=normKey(e);if(!k){toast('このキーは割り当てできません');return}keyWait=false;assignKey(k);toast(`「${keyLabel(k)}」を割り当てました`);return}
-  if(e.target.closest('input,select,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(!cm.hidden&&e.key==='Escape'){e.preventDefault();hideMenu();return}
+  if(e.target.closest('input,select,textarea'))return;
+  if((e.metaKey||e.ctrlKey)&&!e.altKey){const z=e.key.toLowerCase();if(z==='z'){e.preventDefault();undoRedo(e.shiftKey?1:-1);return}if(z==='y'){e.preventDefault();undoRedo(1);return}}
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if((e.key==='Delete'||e.key==='Backspace')&&editKey&&!$('#dlg').classList.contains('on')){e.preventDefault();if(editKey.startsWith('q:'))delCue(editKey.slice(2));else clearPad(editKey);return}
   if(e.key==='Escape'){e.preventDefault();if($('#dlg').classList.contains('on'))return;stopAll(false);return}
   if(e.repeat)return;
   if(scr==='cues'){
@@ -837,7 +886,7 @@ function recLoop(){
       c.fillStyle='#24202e';c.fillRect(0,y,W,bh);c.fillStyle=g;c.fillRect(0,y,x,bh);
       const hx=dbx(REC.hold[k],W);if(REC.hold[k]>-60){c.fillStyle=REC.hold[k]>-1?'#ff4d5e':'#fff';c.fillRect(hx-2,y,2,bh)}
       if(nch===2){c.fillStyle='rgba(255,255,255,.6)';c.font='700 10px sans-serif';c.fillText(k?'R':'L',4,y+bh/2+4)}}
-    c.fillStyle='rgba(255,255,255,.55)';c.font='600 10px "M PLUS Rounded 1c",sans-serif';
+    c.fillStyle='rgba(255,255,255,.55)';c.font='600 10px "BIZ UDPGothic",sans-serif';
     [-60,-48,-36,-24,-18,-12,-6,-3,0].forEach(d=>{const x=dbx(d,W);c.fillRect(Math.min(W-1,x),H-RH-2,1,4);const t=String(d);const tw=c.measureText(t).width;c.fillText(t,Math.max(1,Math.min(W-tw-1,x-tw/2)),H-4)});
     $('#rPeak').textContent='ピーク '+(pk>-60?pk.toFixed(1)+' dBFS':'--');
     $('#rOver').classList.toggle('on',now-REC.over<1500);
@@ -872,7 +921,7 @@ $('#rPlay').addEventListener('click',recPreview);$('#rRetake').addEventListener(
 $('#rCancel').addEventListener('click',recClose);$('#rUse').addEventListener('click',recUse);
 $('#eRec').addEventListener('click',()=>{if(editKey)recOpen(editKey)});
 /* ---------- cue list ---------- */
-let scr='pads',qph=0,qPend=[],lastGo=0,qd=null,runSig='';
+let scr='pads',qph=0,qPend=[],lastGo=0,qd=null,runSig='',dockOff=false;
 const TYPEL={audio:'音',fade:'フェード',stop:'停止',memo:'メモ'};
 const KINDL={audio:'音のキュー',fade:'フェードのキュー',stop:'停止のキュー',memo:'メモのキュー'};
 const cueIdx=id=>show.cues.findIndex(c=>c.id===id);
@@ -885,14 +934,14 @@ function cueEx(c){const a=[];if(c.pre>0)a.push('待 '+c.pre+'s');
   else if(c.type==='fade')a.push(c.time+'s → '+(c.fstop?'停止':c.to+'%'));
   else if(c.type==='stop'&&c.time>0)a.push('F '+c.time+'s');
   if(c.next==='with')a.push('⇣同時');else if(c.next==='after')a.push('⇣終了後');return a.join('  ')}
-function insCue(type,afterId){const c=newCue({id:uid(),type,num:nextNum(),color:{audio:COLORS[5],fade:COLORS[4],stop:COLORS[0],memo:COLORS[2]}[type]});
-  let i=afterId!=null?cueIdx(afterId):-1;i=i<0?show.cues.length:i+1;
+function insCue(type,afterId){let i=afterId!=null?cueIdx(afterId):-1;return insCueAt(type,i<0?show.cues.length:i+1)}
+function insCueAt(type,i){const c=newCue({id:uid(),type,num:nextNum(),color:{audio:COLORS[5],fade:COLORS[4],stop:COLORS[0],memo:COLORS[2]}[type]});i=Math.max(0,Math.min(show.cues.length,i));
   if(type==='fade'){const prev=show.cues.slice(0,i).reverse().find(x=>x.type==='audio');if(prev)c.target=prev.id}
   if(type==='stop')c.time=0;
   show.cues.splice(i,0,c);save();return c}
 function renderCues(){if(!show)return;const L=show.cues;if(qph>L.length)qph=L.length;
-  $('#qList').innerHTML=L.length?L.map((c,i)=>{const ex=cueEx(c);return `<button class="qrow${i===qph?' cur':''}${editKey==='q:'+c.id?' sel':''}${c.next!=='none'?' cont':''}" data-q="${esc(c.id)}" data-i="${i}" data-ex="${esc(ex)}" style="--c:${esc(c.color)}" role="listitem"><span class="qp"></span><span class="c0"><span class="ph">${i===qph?'▶':''}</span><span class="qh" aria-label="並べ替え">≡</span></span><span class="no">${esc(c.num)}</span><span class="ty">${TYPEL[c.type]}</span><span class="nm2">${esc(dispName(c))}${c.note?`<span class="nt">${esc(c.note)}</span>`:''}</span><span class="ex">${esc(ex)}</span></button>`}).join('')
-    :'<div class="qempty">キューがありません。<br>「編集」に切り替えて、「+ 音」「+ フェード」などから追加します。</div>';
+  $('#qList').innerHTML=L.length?L.map((c,i)=>{const ex=cueEx(c);return `<button class="qrow${i===qph?' cur':''}${editKey==='q:'+c.id?' sel':''}${c.next!=='none'?' cont':''}" data-q="${esc(c.id)}" data-i="${i}" data-ex="${esc(ex)}" style="--c:${esc(c.color)}" role="listitem"><span class="qin"><span class="qp"></span><span class="qh" aria-label="並べ替え">≡</span><span class="no">${esc(c.num)}</span><span class="ty">${TYPEL[c.type]}</span><span class="nm2">${esc(dispName(c))}${c.note?`<span class="nt">${esc(c.note)}</span>`:''}</span><span class="ex">${esc(ex)}</span></span></button>`}).join('')
+    :'<div class="qempty">キューがありません。<br>「+ 音」「+ フェード」などから追加します。</div>';
   const c=L[qph],n=c?chainEnd(qph)-qph:0;
   $('#qInfo').innerHTML=`<small>次のキュー</small>`+(c?`<div class="qn">${esc(c.num)}${c.num?' ':''}${esc(dispName(c))}</div>${c.note?`<div class="qnote">${esc(c.note)}</div>`:''}${n?`<div class="qch">続けて ${n} 件のキューも実行します</div>`:''}`:`<div class="qn" style="color:var(--mute)">${L.length?'(最後のキューまで実行しました)':'(キューがありません)'}</div>`);
   $('#qGo').disabled=!c;runSig='';tick()}
@@ -914,17 +963,26 @@ function runCue(i){const c=show.cues[i];if(!c)return;
   if(c.pre>0)qSched(c.id,c.pre,go);else go()}
 function qGo(){if(!show.cues.length)return;const now=performance.now();if(now-lastGo<250)return;lastGo=now;unlock();
   if(qph>=show.cues.length){toast('最後のキューまで実行しました');return}
-  const i=qph;qph=chainEnd(i)+1;runCue(i);renderCues();scrollPh()}
-function qMove(d){qph=Math.max(0,Math.min(show.cues.length,qph+d));renderCues();scrollPh()}
+  const i=qph;runCue(i);selCue(chainEnd(i)+1)}
+function qMove(d){selCue(qph+d)}
+/* selection = playhead (like QLab): the selected cue is the next one GO runs, and its settings show in the panel below */
+function selCue(i){if(!show)return;qph=Math.max(0,Math.min(show.cues.length,i));const c=show.cues[qph];
+  if(scr==='cues'&&c&&!dockOff)openEditor('q:'+c.id);else{if(editKey&&editKey.startsWith('q:')){editKey=null;$('#editor').classList.remove('open')}renderCues()}
+  scrollPh()}
+function delCue(id){const c=cueById(id);if(!c)return;voices.filter(v=>v.key==='q:'+id).forEach(v=>stopVoice(v,0));qCancel(id);const i=cueIdx(id);show.cues.splice(i,1);if(qph>i)qph--;save();gc();
+  if(editKey==='q:'+id)editKey=null;selCue(qph);toast(`キュー「${c.num} ${dispName(c)}」を削除しました(↶で元に戻せます)`)}
+function dupCue(id){const c=cueById(id);if(!c)return;const d=newCue(Object.assign(JSON.parse(JSON.stringify(c)),{id:uid(),num:nextNum()}));const i=cueIdx(id)+1;show.cues.splice(i,0,d);save();dockOff=false;selCue(i);toast('複製しました')}
+function addCueAt(type,i){const c=insCueAt(type,i);dockOff=false;selCue(cueIdx(c.id))}
 function frameCues(latest,pos){if(scr!=='cues')return;
   document.querySelectorAll('.qrow').forEach(el=>{const v=latest.get('q:'+el.dataset.q),pr=el.querySelector('.qp'),ex=el.querySelector('.ex');
     if(!v){if(el.classList.contains('on')){el.classList.remove('on');pr.style.width='0';ex.textContent=el.dataset.ex}return}
     const p=pos(v);pr.style.width=Math.min(100,(p-v.s)/(v.e-v.s)*100)+'%';el.classList.add('on');ex.textContent=v.stopping?'停止中':v.loop?'↻ '+fmt(p-v.s):'−'+fmt(v.e-p)});
   const items=[...latest.values()].filter(v=>v.key.startsWith('q:')).map(v=>({v,c:padAt(v.key)})).filter(x=>x.c),pend=qPend.map(p=>({p,c:cueById(p.id)})).filter(x=>x.c);
   const sig=items.map(x=>x.v.key).join()+'|'+pend.map(x=>x.p.id).join(),run=$('#qRun');
-  if(sig!==runSig){runSig=sig;run.innerHTML=items.map(({c})=>`<span class="qchip" style="--c:${esc(c.color)}"><span class="n">${esc(c.num)} ${esc(dispName(c))}</span><span class="t"></span><button data-qs="${esc(c.id)}" aria-label="停止">■</button></span>`).join('')+pend.map(({c})=>`<span class="qchip" style="--c:var(--line)"><span class="n">${esc(c.num)} ${esc(dispName(c))}</span><span class="t"></span><button data-qp="${esc(c.id)}" aria-label="取り消し">✕</button></span>`).join('')}
-  const ts=run.querySelectorAll('.t'),now=performance.now();
-  items.forEach(({v},k)=>{const p=pos(v);if(ts[k])ts[k].textContent=v.stopping?'停止中':v.loop?'↻ '+fmt(p-v.s):'−'+fmt(v.e-p)});
+  if(sig!==runSig){runSig=sig;run.innerHTML=items.map(({c})=>`<span class="qchip" style="--c:${esc(c.color)}"><span class="n">${esc(c.num)} ${esc(dispName(c))}</span><span class="mwb"><canvas class="mw"></canvas><i class="pg"></i></span><span class="t"></span><button data-qs="${esc(c.id)}" aria-label="停止">■</button></span>`).join('')+pend.map(({c})=>`<span class="qchip" style="--c:var(--line)"><span class="n">${esc(c.num)} ${esc(dispName(c))}</span><span class="t"></span><button data-qp="${esc(c.id)}" aria-label="取り消し">✕</button></span>`).join('');
+    run.querySelectorAll('.mw').forEach((cv,k)=>{const{v,c}=items[k];drawWave(cv,c.audio,{v0:v.s,v1:v.e,col:c.color})})}
+  const ts=run.querySelectorAll('.t'),pgs=run.querySelectorAll('.pg'),now=performance.now();
+  items.forEach(({v},k)=>{const p=pos(v);if(ts[k])ts[k].textContent=v.stopping?'停止中':v.loop?'↻ '+fmt(p-v.s):'−'+fmt(v.e-p);if(pgs[k])pgs[k].style.width=Math.min(100,(p-v.s)/(v.e-v.s)*100)+'%'});
   pend.forEach(({p},k)=>{const t=ts[items.length+k];if(t)t.textContent='待機 '+Math.max(0,(p.due-now)/1000).toFixed(1)+'s'})}
 function fillCue(c){$('#eKind').textContent=KINDL[c.type];$('#qNum').value=c.num;$('#qPre').value=c.pre;$('#qNote').value=c.note;segSet('qNext',c.next);
   $('#qNextNote').textContent={none:'次のキューは、もう一度GOを押したときに実行します。',with:'このキューを実行すると同時に、次のキューも実行します。',after:c.type==='audio'&&c.loop?'ループ再生のため終了しません。次のキューは自動では実行されません。':'このキューが終わったら、次のキューを実行します。'}[c.next];
@@ -947,22 +1005,21 @@ $('#qTo').addEventListener('input',e=>{const c=editKey&&editKey.startsWith('q:')
 $('#qRunOne').addEventListener('click',()=>{const c=editKey&&padAt(editKey);if(c&&c.type)fireCue(c)});
 $('#qPick').addEventListener('click',()=>$('#eReplace').click());$('#qRecB').addEventListener('click',()=>$('#eRec').click());
 document.querySelectorAll('.qfp').forEach(s=>s.addEventListener('change',e=>{const p=padAt(e.target.value);if(!p)return;qedit(c=>{Object.assign(c,{audio:p.audio,file:p.file,start:p.start,end:p.end,loop:p.loop,fin:p.fin,fout:p.fout,finOn:p.finOn,foutOn:p.foutOn,vol:p.vol,color:p.color});if(!c.name)c.name=p.name});gc();toast('パッドの音と設定をコピーしました')}));
-$('#qDup').addEventListener('click',()=>{const c=editKey&&padAt(editKey);if(!c||!c.type)return;const d=newCue(Object.assign(JSON.parse(JSON.stringify(c)),{id:uid(),num:nextNum()}));show.cues.splice(cueIdx(c.id)+1,0,d);save();openEditor('q:'+d.id);toast('複製しました')});
-$('#qDel').addEventListener('click',async()=>{const c=editKey&&padAt(editKey);if(!c||!c.type)return;if(!await ask(`キュー「${c.num} ${dispName(c)}」を削除しますか?`,'削除'))return;
-  voices.filter(v=>v.key==='q:'+c.id).forEach(v=>stopVoice(v,0));qCancel(c.id);const i=cueIdx(c.id);show.cues.splice(i,1);if(qph>i)qph--;save();gc();closeSheets();toast('削除しました')});
-function setView(v){scr=v==='cues'?'cues':'pads';document.body.dataset.view=scr;segSet('viewSeg',scr);closeSheets();renderCues()}
+$('#qDup').addEventListener('click',()=>{const c=editKey&&padAt(editKey);if(c&&c.type)dupCue(c.id)});
+$('#qDel').addEventListener('click',()=>{const c=editKey&&padAt(editKey);if(c&&c.type)delCue(c.id)});
+function setView(v){scr=v==='cues'?'cues':'pads';document.body.dataset.view=scr;segSet('viewSeg',scr);closeSheets();if(scr==='cues')selCue(qph);else renderCues()}
 $('#viewSeg').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)setView(v)});
 $('#sStart').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;show.startView=v;segSet('sStart',v);save()});
 $('#qGo').addEventListener('click',qGo);
 $('#qUp').addEventListener('click',()=>qMove(-1));$('#qDown').addEventListener('click',()=>qMove(1));
 document.querySelector('.qtools').addEventListener('click',e=>{const t=e.target.closest('[data-add]');if(!t)return;
-  const sel=editKey&&editKey.startsWith('q:')?editKey.slice(2):null;const c=insCue(t.dataset.add,sel);openEditor('q:'+c.id);scrollSel()});
+  addCueAt(t.dataset.add,qph<show.cues.length?qph+1:show.cues.length)});
 const scrollSel=()=>{const el=$('#qList').querySelector('.qrow.sel');if(el)el.scrollIntoView({block:'nearest'})};
 $('#qRun').addEventListener('click',e=>{const s=e.target.closest('[data-qs]'),p=e.target.closest('[data-qp]');
   if(s){const c=cueById(s.dataset.qs);voices.filter(v=>v.key==='q:'+s.dataset.qs&&!v.stopping).forEach(v=>stopVoice(v,c?Math.max(0.05,FO(c)):0.05));tick()}
   if(p)qCancel(p.dataset.qp)});
-$('#qList').addEventListener('click',e=>{const el=e.target.closest('.qrow');if(!el||performance.now()<noClick)return;qph=+el.dataset.i;if(mode==='edit')openEditor('q:'+el.dataset.q);else renderCues()});
-$('#qList').addEventListener('pointerdown',e=>{if(mode!=='edit'||e.button>0)return;const h=e.target.closest('.qh');if(!h)return;e.preventDefault();const el=h.closest('.qrow');qd={id:el.dataset.q,pid:e.pointerId,to:null};el.classList.add('moving')});
+$('#qList').addEventListener('click',e=>{const el=e.target.closest('.qrow');if(!el||performance.now()<noClick)return;dockOff=false;selCue(+el.dataset.i)});
+$('#qList').addEventListener('pointerdown',e=>{if(e.button>0)return;const h=e.target.closest('.qh');if(!h)return;e.preventDefault();const el=h.closest('.qrow');qd={id:el.dataset.q,pid:e.pointerId,to:null};el.classList.add('moving')});
 document.addEventListener('pointermove',e=>{if(!qd||e.pointerId!==qd.pid)return;e.preventDefault();document.querySelectorAll('.drop-t,.drop-b').forEach(x=>x.classList.remove('drop-t','drop-b'));
   const L=$('#qList'),lr=L.getBoundingClientRect();if(e.clientY<lr.top+36)L.scrollTop-=14;else if(e.clientY>lr.bottom-36)L.scrollTop+=14;
   const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('.qrow');if(!t){qd.to=null;return}const r=t.getBoundingClientRect(),below=e.clientY>r.top+r.height/2;t.classList.add(below?'drop-b':'drop-t');qd.to={id:t.dataset.q,below}},{passive:false});
@@ -970,6 +1027,55 @@ const qEnd=e=>{if(!qd||e.pointerId!==qd.pid)return;const d=qd;qd=null;document.q
   if(e.type==='pointercancel'||!d.to)return;noClick=performance.now()+300;if(d.to.id===d.id)return;
   const cur=show.cues[qph],[c]=show.cues.splice(cueIdx(d.id),1);show.cues.splice(cueIdx(d.to.id)+(d.to.below?1:0),0,c);qph=cur?cueIdx(cur.id):show.cues.length;save();renderCues()};
 document.addEventListener('pointerup',qEnd);document.addEventListener('pointercancel',qEnd);
+/* ---------- context menu (right click / long press) ---------- */
+const cm=$('#cmenu');let cmFns=[],swallow=0,lastPT='mouse';
+function showMenu(x,y,items){cmFns=[];const h=it=>{if(it==='-')return '<hr>';if(it.row)return `<div class="cmr"><b>${esc(it.row)}</b>${it.btns.map(([l,f])=>`<button data-m="${cmFns.push(f)-1}">${esc(l)}</button>`).join('')}</div>`;
+    return `<button class="${it.danger?'danger':''}" data-m="${cmFns.push(it.fn)-1}" role="menuitem">${esc(it.t)}</button>`};
+  cm.innerHTML=items.map(h).join('');cm.hidden=false;const r=cm.getBoundingClientRect();
+  cm.style.left=Math.max(8,Math.min(x,innerWidth-r.width-8))+'px';cm.style.top=Math.max(8,Math.min(y,innerHeight-r.height-8))+'px'}
+const hideMenu=()=>{cm.hidden=true;cmFns=[]};
+cm.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const f=cmFns[+b.dataset.m];hideMenu();if(f)f()});
+document.addEventListener('pointerdown',e=>{lastPT=e.pointerType||'mouse';if(!cm.hidden&&!cm.contains(e.target)){hideMenu();e.stopPropagation();swallow=performance.now()+600}},true);
+document.addEventListener('click',e=>{if(performance.now()<swallow&&!cm.contains(e.target)){e.stopPropagation();e.preventDefault();swallow=0}},true);
+addEventListener('resize',hideMenu);
+let lp=null;
+function lpStart(e,fn){if(e.pointerType==='mouse')return;lpCancel();const x=e.clientX,y=e.clientY;lp={x,y,pid:e.pointerId,t:setTimeout(()=>{lp=null;noClick=performance.now()+600;fn(x,y)},520)}}
+function lpCancel(){if(lp){clearTimeout(lp.t);lp=null}}
+document.addEventListener('pointermove',e=>{if(lp&&e.pointerId===lp.pid&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>10)lpCancel()});
+document.addEventListener('pointerup',lpCancel);document.addEventListener('pointercancel',lpCancel);
+const ADDB=at=>[['音',()=>addCueAt('audio',at)],['フェード',()=>addCueAt('fade',at)],['停止',()=>addCueAt('stop',at)],['メモ',()=>addCueAt('memo',at)]];
+function cueMenu(id,x,y){const i=cueIdx(id);if(i<0)return;const c=show.cues[i];dockOff=false;selCue(i);
+  const on=voices.some(v=>v.key==='q:'+id&&!v.stopping);
+  showMenu(x,y,[c.type==='memo'?null:{t:'このキューだけ実行',fn:()=>fireCue(c)},on?{t:'このキューを停止',fn:()=>{voices.filter(v=>v.key==='q:'+id&&!v.stopping).forEach(v=>stopVoice(v,Math.max(0.05,FO(c))));tick()}}:null,
+    {row:'上に追加',btns:ADDB(i)},{row:'下に追加',btns:ADDB(i+1)},'-',{t:'複製',fn:()=>dupCue(id)},{t:'削除',danger:true,fn:()=>delCue(id)}].filter(Boolean))}
+$('#qList').addEventListener('contextmenu',e=>{const el=e.target.closest('.qrow');if(!el)return;e.preventDefault();cueMenu(el.dataset.q,e.clientX,e.clientY)});
+/* swipe left to delete, long press for the menu (touch) */
+let sw=null;
+$('#qList').addEventListener('pointerdown',e=>{const el=e.target.closest('.qrow');if(!el||e.target.closest('.qh')||e.button>0)return;
+  lpStart(e,(x,y)=>{sw=null;cueMenu(el.dataset.q,x,y)});
+  if(e.pointerType!=='mouse')sw={el,x:e.clientX,y:e.clientY,pid:e.pointerId,on:false,dx:0}});
+document.addEventListener('pointermove',e=>{if(!sw||e.pointerId!==sw.pid)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
+  if(!sw.on){if(Math.abs(dy)>14){sw=null;return}if(dx<-14&&Math.abs(dx)>Math.abs(dy)*1.5){sw.on=true;lpCancel();sw.el.classList.add('swiping')}else return}
+  sw.dx=Math.min(0,dx);sw.el.querySelector('.qin').style.transform=`translateX(${sw.dx}px)`});
+const swEnd=e=>{if(!sw||e.pointerId!==sw.pid)return;const d=sw;sw=null;if(!d.on)return;noClick=performance.now()+400;const q=d.el.querySelector('.qin');d.el.classList.remove('swiping');
+  if(e.type!=='pointercancel'&&d.dx<-Math.min(140,d.el.clientWidth*0.35)){q.style.transform='translateX(-110%)';setTimeout(()=>delCue(d.el.dataset.q),160)}else q.style.transform=''};
+document.addEventListener('pointerup',swEnd);document.addEventListener('pointercancel',swEnd);
+/* pads: menu */
+function padMenu(el,x,y){const k=el.dataset.k||el.dataset.e,p=padAt(k);
+  const repl=()=>{pendingKey=k;$('#fileIn').click()};
+  if(!p){showMenu(x,y,[{t:'ファイルを追加',fn:repl},{t:'録音する',fn:()=>recOpen(k)}]);return}
+  const on=voices.some(v=>v.key===k&&!v.stopping);
+  showMenu(x,y,[{t:on?'停止':'再生',fn:()=>{if(on){voices.filter(v=>v.key===k&&!v.stopping).forEach(v=>stopVoice(v,FO(p)));tick()}else play(k)}},{t:'設定を開く',fn:()=>openEditor(k)},'-',
+    {t:p.audio?'ファイルを差し替え':'ファイルを選択',fn:repl},{t:p.audio?'録音して差し替え':'録音する',fn:()=>recOpen(k)},'-',{t:'パッドをクリア',danger:true,fn:()=>clearPad(k)}])}
+grid.addEventListener('pointerdown',e=>{if(mode!=='edit'||e.button>0)return;const el=e.target.closest('.pad');if(el)lpStart(e,(x,y)=>{pd=null;document.querySelectorAll('.drop,.moving').forEach(z=>z.classList.remove('drop','moving'));padMenu(el,x,y)})});
+/* ---------- undo / redo ---------- */
+function undoRedo(dir){if(saveT)commit();const from=dir<0?undoS:redoS,to=dir<0?redoS:undoS;
+  if(!from.length){toast(dir<0?'元に戻せる操作はありません':'やり直せる操作はありません');return}
+  to.push(lastJ);const j=from.pop(),m=show.master;show=normalize(JSON.parse(j));show.master=m;lastJ=snapJ();dbPut('kv','show',JSON.stringify(show));updUndo();
+  keyWait=false;hideMenu();const k=editKey;renderAll();loadAll();
+  if(scr==='cues'){editKey=null;selCue(qph)}else if(k&&padAt(k))fillEditor();else if(k)closeSheets();
+  toast(dir<0?'元に戻しました':'やり直しました')}
+$('#undoB').addEventListener('click',()=>undoRedo(-1));$('#redoB').addEventListener('click',()=>undoRedo(1));
 /* ---------- offline (service worker) ---------- */
 const offMsg=t=>{const e=$('#sOffline');if(e)e.textContent=t};
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){
@@ -1022,7 +1128,7 @@ async function makeDemo(){
   await openDB();
   let saved=null;try{const j=await dbGet('kv','show');if(j)saved=JSON.parse(j)}catch(e){}
   if(saved){show=normalize(saved);renderAll();loadAll()}else{show=blankShow();renderAll();await makeDemo();renderAll()}
-  setMode('live');setView(show.startView);
+  setMode('live');setView(show.startView);resetUndo();
 })();
 }
 </script>
