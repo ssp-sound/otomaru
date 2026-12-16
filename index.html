@@ -76,7 +76,7 @@ input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--ink);border:4px solid var(--panel2)}
 input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:4px solid var(--panel2)}
 .sf{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);font-weight:700}
-select,input[type=number],input[type=text]{height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}
+select,input[type=number],input[type=text],input[type=search]{height:44px;color:var(--ink);border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}
 #stopAll{min-width:170px;height:60px;border:0;border-radius:16px;background:var(--stop);color:#fff;font-weight:800;font-size:20px;line-height:1.1;box-shadow:0 4px 0 #a3202f}
 #stopAll small{display:block;font-size:12px;font-weight:700;opacity:.9}
 #stopAll:active{transform:translateY(3px);box-shadow:0 1px 0 #a3202f}
@@ -145,6 +145,20 @@ footer{gap:8px}
 @media (max-width:600px){.pad.empty .ea{padding:5px 8px;font-size:14px}.pad.empty .ea .lg{display:none}.pad.empty .ea .sm{display:inline}}
 #recDlg .box{width:min(520px,100%);max-height:94svh;overflow-y:auto}
 #recDlg h2{font-size:20px;margin:0 0 12px}
+#libDlg .box{width:min(980px,100%);height:min(760px,94svh);display:flex;flex-direction:column;gap:10px;padding:16px}
+#libDlg .lhead{display:flex;align-items:center;gap:10px}#libDlg h2{font-size:20px;margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#libDlg .ltool{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#lQ{flex:1;min-width:160px}
+#libDlg .lbody{flex:1;min-height:0;display:grid;grid-template-columns:200px minmax(0,1fr);gap:10px}
+#lTypes,#lList{overflow-y:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+#lTypes button{display:flex;width:100%;justify-content:space-between;gap:6px;padding:9px 12px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--mute);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+#lTypes button.on{background:var(--panel2);color:var(--ink);font-weight:700;box-shadow:inset 3px 0 0 var(--acc)}#lTypes button span{font-variant-numeric:tabular-nums;opacity:.7}
+.lrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.lrow.on{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.lrow .lp{width:44px;height:40px;padding:0;font-size:16px}.lrow .ln{font-weight:700;overflow-wrap:anywhere;line-height:1.3}.lrow .lm{font-size:12px;color:var(--mute);margin-top:2px;overflow-wrap:anywhere}
+#lList .lnone{padding:24px;color:var(--mute);text-align:center}
+#lMsg{margin:0}
+@media (max-width:600px){#libDlg{padding:0}#libDlg .box{height:100svh;border-radius:0;border:0}#libDlg .lbody{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+#lTypes{display:flex;overflow-x:auto;overflow-y:hidden;gap:6px;padding:6px;border:0;background:none}#lTypes button{flex:none;width:auto;border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}#lTypes button.on{box-shadow:none;border-color:var(--acc)}}
 .meter{position:relative;height:64px;border-radius:10px;background:#0d0b12;border:2px solid var(--line);overflow:hidden}
 .meter canvas{position:absolute;inset:0;width:100%;height:100%}
 .over{display:inline-block;min-width:56px;text-align:center;padding:3px 8px;border-radius:8px;font-weight:800;font-size:13px;background:var(--panel2);color:var(--mute)}
@@ -286,7 +300,7 @@ body[data-view=cues] #modeSeg{display:none}
   <div class="colors" id="eColors"></div>
   <div class="qonly">
     <div class="f"><b id="eKind">キュー</b><div class="two"><label>キュー番号<input type="text" id="qNum" maxlength="8"></label><label>待ち時間(秒)<input type="number" id="qPre" step="0.1" min="0" max="600" inputmode="decimal"></label></div><p class="small" style="margin:6px 0 0">待ち時間:GOを押してから実行するまでの秒数です。</p></div>
-    <div class="f" id="qNeed" style="display:none"><b>音声</b><div class="row"><button class="ibtn play" id="qPick">ファイルを選択</button><button class="ibtn" id="qRecB">録音する</button></div><select class="qfp" style="width:100%;margin-top:8px" aria-label="パッドの音を使う"></select></div>
+    <div class="f" id="qNeed" style="display:none"><b>音声</b><div class="row"><button class="ibtn play" id="qPick">ファイルを選択</button><button class="ibtn" id="qRecB">録音する</button><button class="ibtn" id="qLibB">ライブラリ</button></div><select class="qfp" style="width:100%;margin-top:8px" aria-label="パッドの音を使う"></select></div>
     <div class="f"><b>きっかけメモ</b><input type="text" id="qNote" maxlength="80" placeholder="例:「また明日」のセリフで" style="width:100%" aria-label="きっかけメモ"></div>
     <div class="f"><b>次のキューへのつなぎ</b><div class="seg" id="qNext" style="flex-wrap:wrap"><button data-v="none">なし</button><button data-v="with">同時に実行</button><button data-v="after">終了後に実行</button></div><p class="small" id="qNextNote" style="margin:6px 0 0"></p></div>
     <div class="tonly">
@@ -322,13 +336,13 @@ body[data-view=cues] #modeSeg{display:none}
   <label class="chk ponly"><input type="checkbox" id="eSolo"><span>再生時にほかの音を停止<br><span class="small">BGMの切り替え用。フェードインの長さでクロスフェードします</span></span></label>
   <div class="f ponly"><b>キー割り当て(PC)</b><div class="row"><span class="keycap" id="eKey"></span><button class="ibtn" id="eKeySet">割り当てる</button><button class="ibtn" id="eKeyNone">解除</button></div><div class="row" style="margin-top:10px;align-items:center"><span class="small" style="margin:0">キー表示の大きさ(全パッド共通)</span><div class="seg" id="eKz"><button data-v="14">小</button><button data-v="18">中</button><button data-v="24">大</button><button data-v="32">特大</button></div></div><p class="small">「割り当てる」を押してから、使用するキーを押します。同じバンク内で重複したキーは、元のパッド側が解除されます。</p></div>
   <div class="f aonly"><b>音声ファイル</b><p class="small" id="eFile" style="margin:0 0 8px;overflow-wrap:anywhere"></p>
-    <div class="row"><button class="ibtn" id="eReplace">差し替え</button><button class="ibtn" id="eRec">録音して差し替え</button><button class="ibtn danger ponly" id="eClear">パッドをクリア</button></div>
+    <div class="row"><button class="ibtn" id="eReplace">差し替え</button><button class="ibtn" id="eRec">録音して差し替え</button><button class="ibtn" id="eLib">ライブラリ</button><button class="ibtn danger ponly" id="eClear">パッドをクリア</button></div>
     <div class="qonly" style="margin-top:8px"><select class="qfp" id="qFromPad" style="width:100%" aria-label="パッドの音を使う"></select></div></div>
   <div class="f qonly"><b>キューの操作</b><div class="row"><button class="ibtn" id="qDup">複製</button><button class="ibtn danger" id="qDel">キューを削除</button></div></div>
 </aside>
 
 <aside class="sheet" id="settings" aria-label="設定">
-  <div class="shead"><h2 style="flex:1">設定 <span class="small" style="font-weight:400">Ver 0.8.1</span></h2><button class="ibtn" id="sClose">閉じる</button></div>
+  <div class="shead"><h2 style="flex:1">設定 <span class="small" style="font-weight:400">Ver 0.9.0</span></h2><button class="ibtn" id="sClose">閉じる</button></div>
   <div class="f"><b>起動時に開く画面</b><div class="seg" id="sStart"><button data-v="pads">パッド</button><button data-v="cues">キュー</button></div></div>
   <div class="f"><b>バンク名</b><div class="two" id="bankNames"></div></div>
   <div class="f"><b>ショーファイル(パッド・キューの設定と音声をまとめたファイル)</b>
@@ -338,7 +352,7 @@ body[data-view=cues] #modeSeg{display:none}
   <div class="f"><b>オフライン</b><p class="small" id="sOffline" style="margin:0">確認中…</p></div>
   <div class="f"><b>初期化</b><div class="row"><button class="ibtn danger" id="resetBtn">サンプル状態に初期化</button></div>
     <p class="small">Aバンクの音は、Otomaru内で生成したサンプル音です。パッドと音声はこのブラウザ内に保存されます。</p></div>
-  <div class="f"><b>バージョン</b><p class="small" style="margin:0">Ver 0.8.1(2026年12月15日)</p></div>
+  <div class="f"><b>バージョン</b><p class="small" style="margin:0">Ver 0.9.0(2026年12月16日)</p></div>
 </aside>
 
 <div class="dlg" id="recDlg"><div class="box">
@@ -354,6 +368,12 @@ body[data-view=cues] #modeSeg{display:none}
   <div class="row"><button class="ibtn" id="rRec">● 録音開始</button><button class="ibtn" id="rStop">■ 停止</button></div>
   <div class="row" style="margin-top:8px"><button class="ibtn" id="rPlay">▶ 試聴</button><button class="ibtn" id="rRetake">録り直し</button></div>
   <div class="row" style="margin-top:14px"><button class="ibtn" id="rCancel">キャンセル</button><button class="ibtn play" id="rUse">パッドに入れる</button></div>
+</div></div>
+<div class="dlg" id="libDlg"><div class="box" role="dialog" aria-labelledby="lTitle">
+  <div class="lhead"><h2 id="lTitle">ライブラリ</h2><button class="ibtn" id="lClose">閉じる</button></div>
+  <div class="ltool"><div class="seg" id="lGrp" role="group" aria-label="分類"><button data-v="効果音">効果音</button><button data-v="BGM">BGM</button></div><input type="search" id="lQ" placeholder="名前で検索" aria-label="名前で検索"></div>
+  <div class="lbody"><div id="lTypes" aria-label="種類"></div><div id="lList" role="list"></div></div>
+  <p class="small" id="lMsg">▶で試聴、「入れる」で取り込みます。取り込んだ音はこの端末に保存され、本番はオフラインで使えます。収録音はCC0(権利放棄)などで、クレジット表記は不要です。</p>
 </div></div>
 <div class="dlg" id="dlg"><div class="box"><p id="dlgMsg"></p><div class="row"><button class="ibtn" id="dlgNo">キャンセル</button><button class="ibtn danger" id="dlgOk">OK</button></div></div></div>
 <div id="cmenu" role="menu" hidden></div>
@@ -558,7 +578,7 @@ function drawPadWaves(){document.querySelectorAll('.pad[data-k]').forEach(el=>{c
 function renderBanks(){$('#banks').innerHTML=show.banks.map((B,b)=>`<button class="bank${b===bank?' cur':''}" data-b="${b}" aria-label="バンク${esc(B.name)}">${esc(B.name)}</button>`).join('')}
 function renderPads(){
   $('#grid').innerHTML=show.banks[bank].pads.map((p,i)=>{const k=bank+'-'+i,key=keyLabel(keyOf(bank,i));
-    if(!p)return `<button class="pad empty" data-e="${k}">${mode==='edit'?'<span class="ea" data-a="file"><b class="lg">+ ファイルを追加</b><b class="sm">+ 追加</b></span><span class="ea rec" data-a="rec"><b class="lg">● 録音する</b><b class="sm">● 録音</b></span>':''}</button>`;
+    if(!p)return `<button class="pad empty" data-e="${k}">${mode==='edit'?'<span class="ea" data-a="file"><b class="lg">+ ファイルを追加</b><b class="sm">+ 追加</b></span><span class="ea rec" data-a="rec"><b class="lg">● 録音する</b><b class="sm">● 録音</b></span><span class="ea" data-a="lib"><b class="lg">♪ ライブラリ</b><b class="sm">♪ 素材</b></span>':''}</button>`;
     const buf=bufs.get(p.audio);let len='';if(buf){const[s,e]=segOf(p,buf);len=fmt(e-s)}
     const st=buf?len:loading.has(p.audio)?'読み込み中…':failed.has(p.audio)?'読込エラー':'';
     const tags=[p.loop?'ループ':'',FI(p)>0?'IN '+p.fin+'s':'',FO(p)>0?'OUT '+p.fout+'s':'',p.solo?'他を停止':'',p.again==='restart'?'頭から':p.again==='overlap'?'重ね':''].filter(Boolean);
@@ -625,7 +645,7 @@ function fillEditor(){
   if(isQ)fillCue(p);if(kind==='fade'||kind==='stop'||kind==='memo')return;const buf=bufs.get(p.audio);
   const[s,e]=buf?segOf(p,buf):[p.start,p.end];$('#eStart').value=(+s).toFixed(2);$('#eEnd').value=e==null?'':(+e).toFixed(2);
   $('#eLen').textContent=buf?lenText(p,buf):!p.audio?'音声が設定されていません。下の「音声ファイル」で選択してください。':loading.has(p.audio)?'読み込み中…':'この音声ファイルを読み込めませんでした。差し替えてください';
-  $('#eReplace').textContent=p.audio?'差し替え':'ファイルを選択';$('#eRec').textContent=p.audio?'録音して差し替え':'録音する';
+  $('#eReplace').textContent=p.audio?'差し替え':'ファイルを選択';$('#eRec').textContent=p.audio?'録音して差し替え':'録音する';$('#eLib').textContent=p.audio?'ライブラリから差し替え':'ライブラリから選択';
   segSet('eLoop',p.loop?1:0);$('#eFinOn').checked=!!p.finOn;$('#eFoutOn').checked=!!p.foutOn;$('#eFin').value=p.fin;$('#eFout').value=p.fout;
   $('#eFinRow').classList.toggle('off',!p.finOn);$('#eFoutRow').classList.toggle('off',!p.foutOn);
   $('#eVol').value=p.vol;$('#eVolOut').textContent=p.vol+'%('+dB(p.vol)+')';
@@ -756,7 +776,7 @@ const grid=$('#grid');
 grid.addEventListener('pointerdown',e=>{if(mode!=='live'||e.button>0)return;const el=e.target.closest('.pad[data-k]');if(!el)return;e.preventDefault();trigger(el.dataset.k)});
 grid.addEventListener('click',e=>{const el=e.target.closest('.pad');if(!el)return;
   if(mode==='live'||performance.now()<noClick)return;
-  if(el.dataset.e){if(e.target.closest('[data-a=rec]')){recOpen(el.dataset.e);return}pendingKey=el.dataset.e;$('#fileIn').click()}else openEditor(el.dataset.k)});
+  if(el.dataset.e){if(e.target.closest('[data-a=rec]')){recOpen(el.dataset.e);return}if(e.target.closest('[data-a=lib]')){libOpen(el.dataset.e);return}pendingKey=el.dataset.e;$('#fileIn').click()}else openEditor(el.dataset.k)});
 /* ---------- move pads by dragging (edit mode) ---------- */
 let pd=null,noClick=0;
 function movePad(from,to){
@@ -788,6 +808,7 @@ grid.addEventListener('dragleave',e=>{if(!grid.contains(e.relatedTarget))grid.qu
 grid.addEventListener('drop',e=>{e.preventDefault();grid.querySelectorAll('.drop').forEach(x=>x.classList.remove('drop'));const el=e.target.closest('.pad');if(el&&e.dataTransfer.files.length)addFiles(e.dataTransfer.files,el.dataset.k||el.dataset.e)});
 document.addEventListener('dragover',e=>e.preventDefault());document.addEventListener('drop',e=>e.preventDefault());
 document.addEventListener('keydown',e=>{
+  if($('#libDlg').classList.contains('on')){if(e.key==='Escape'){e.preventDefault();libClose()}return}
   if($('#recDlg').classList.contains('on')){if(e.key==='Escape'&&!$('#dlg').classList.contains('on')){e.preventDefault();recClose()}else if(e.key===' '&&!e.target.closest('input,select,button')){e.preventDefault();REC.on?recStop():recStart()}return}
   if(keyWait&&editKey){e.preventDefault();if(e.key==='Escape'){keyWait=false;fillEditor();return}const k=normKey(e);if(!k){toast('このキーは割り当てできません');return}keyWait=false;assignKey(k);toast(`「${keyLabel(k)}」を割り当てました`);return}
   if(!cm.hidden&&e.key==='Escape'){e.preventDefault();hideMenu();return}
@@ -1003,7 +1024,7 @@ $('#qTime').addEventListener('change',e=>qedit(c=>c.time=num(e.target.value,0,12
 $('#qFStop').addEventListener('change',e=>qedit(c=>c.fstop=e.target.checked));
 $('#qTo').addEventListener('input',e=>{const c=editKey&&editKey.startsWith('q:')&&padAt(editKey);if(!c)return;c.to=+e.target.value;$('#qToOut').textContent=c.to+'%('+dB(c.to)+')';save();renderCues()});
 $('#qRunOne').addEventListener('click',()=>{const c=editKey&&padAt(editKey);if(c&&c.type)fireCue(c)});
-$('#qPick').addEventListener('click',()=>$('#eReplace').click());$('#qRecB').addEventListener('click',()=>$('#eRec').click());
+$('#qPick').addEventListener('click',()=>$('#eReplace').click());$('#qLibB').addEventListener('click',()=>{if(editKey)libOpen(editKey)});$('#eLib').addEventListener('click',()=>{if(editKey)libOpen(editKey)});$('#qRecB').addEventListener('click',()=>$('#eRec').click());
 document.querySelectorAll('.qfp').forEach(s=>s.addEventListener('change',e=>{const p=padAt(e.target.value);if(!p)return;qedit(c=>{Object.assign(c,{audio:p.audio,file:p.file,start:p.start,end:p.end,loop:p.loop,fin:p.fin,fout:p.fout,finOn:p.finOn,foutOn:p.foutOn,vol:p.vol,color:p.color});if(!c.name)c.name=p.name});gc();toast('パッドの音と設定をコピーしました')}));
 $('#qDup').addEventListener('click',()=>{const c=editKey&&padAt(editKey);if(c&&c.type)dupCue(c.id)});
 $('#qDel').addEventListener('click',()=>{const c=editKey&&padAt(editKey);if(c&&c.type)delCue(c.id)});
@@ -1063,11 +1084,49 @@ document.addEventListener('pointerup',swEnd);document.addEventListener('pointerc
 /* pads: menu */
 function padMenu(el,x,y){const k=el.dataset.k||el.dataset.e,p=padAt(k);
   const repl=()=>{pendingKey=k;$('#fileIn').click()};
-  if(!p){showMenu(x,y,[{t:'ファイルを追加',fn:repl},{t:'録音する',fn:()=>recOpen(k)}]);return}
+  if(!p){showMenu(x,y,[{t:'ファイルを追加',fn:repl},{t:'録音する',fn:()=>recOpen(k)},{t:'ライブラリから選択',fn:()=>libOpen(k)}]);return}
   const on=voices.some(v=>v.key===k&&!v.stopping);
   showMenu(x,y,[{t:on?'停止':'再生',fn:()=>{if(on){voices.filter(v=>v.key===k&&!v.stopping).forEach(v=>stopVoice(v,FO(p)));tick()}else play(k)}},{t:'設定を開く',fn:()=>openEditor(k)},'-',
-    {t:p.audio?'ファイルを差し替え':'ファイルを選択',fn:repl},{t:p.audio?'録音して差し替え':'録音する',fn:()=>recOpen(k)},'-',{t:'パッドをクリア',danger:true,fn:()=>clearPad(k)}])}
+    {t:p.audio?'ファイルを差し替え':'ファイルを選択',fn:repl},{t:p.audio?'録音して差し替え':'録音する',fn:()=>recOpen(k)},{t:p.audio?'ライブラリから差し替え':'ライブラリから選択',fn:()=>libOpen(k)},'-',{t:'パッドをクリア',danger:true,fn:()=>clearPad(k)}])}
 grid.addEventListener('pointerdown',e=>{if(mode!=='edit'||e.button>0)return;const el=e.target.closest('.pad');if(el)lpStart(e,(x,y)=>{pd=null;document.querySelectorAll('.drop,.moving').forEach(z=>z.classList.remove('drop','moving'));padMenu(el,x,y)})});
+/* ---------- library ---------- */
+const LIB_BASE=/^https?:$/.test(location.protocol)?'lib/':'https://ssp-sound.github.io/otomaru/lib/';
+const LIB={key:null,items:null,g:'効果音',t:{},q:'',au:null,cur:-1,busy:false};
+const libSec=s=>s<60?s.toFixed(1)+'秒':Math.floor(s/60)+'分'+String(Math.round(s%60)).padStart(2,'0')+'秒';
+async function libOpen(key){LIB.key=key;const p=padAt(key);hideMenu();
+  if(key.startsWith('q:'))$('#lTitle').textContent=`ライブラリ(キュー${p&&p.num?' '+p.num:''}${p&&p.name?' 「'+p.name+'」':''})`;
+  else{const[b,i]=key.split('-').map(Number);$('#lTitle').textContent=`ライブラリ(バンク${show.banks[b].name} / パッド${i+1}${p&&p.name?' 「'+p.name+'」':''})`}
+  $('#libDlg').classList.add('on');
+  if(!LIB.items){$('#lList').innerHTML='<div class="lnone">読み込み中…</div>';$('#lTypes').innerHTML='';
+    try{const r=await fetch(LIB_BASE+'index.json',{cache:'no-cache'});if(!r.ok)throw 0;LIB.items=(await r.json()).items}
+    catch(e){$('#lList').innerHTML='<div class="lnone">ライブラリを読み込めませんでした。<br>インターネットに接続してから、もう一度開いてください。</div>';return}}
+  libRender()}
+function libStop(){if(LIB.au){LIB.au.pause();LIB.au.src='';LIB.au=null}LIB.cur=-1;document.querySelectorAll('.lrow.on').forEach(r=>{r.classList.remove('on');r.querySelector('.lp').textContent='▶'})}
+function libClose(){libStop();$('#libDlg').classList.remove('on')}
+function libRender(){if(!LIB.items)return;const g=LIB.g,q=LIB.q.trim().toLowerCase(),inG=LIB.items.map((it,i)=>[it,i]).filter(([it])=>it[0]===g);
+  segSet('lGrp',g);const types=[];inG.forEach(([it])=>{if(!types.includes(it[1]))types.push(it[1])});
+  if(!types.includes(LIB.t[g]))LIB.t[g]=types[0];const t=LIB.t[g];
+  $('#lTypes').innerHTML=types.map(x=>`<button data-t="${esc(x)}" class="${!q&&x===t?'on':''}">${esc(x)}<span>${inG.filter(([it])=>it[1]===x).length}</span></button>`).join('');
+  const rows=q?inG.filter(([it])=>(it[2]+' '+it[1]).toLowerCase().includes(q)):inG.filter(([it])=>it[1]===t);
+  libStop();
+  $('#lList').innerHTML=rows.length?rows.map(([it,i])=>`<div class="lrow" role="listitem" data-i="${i}"><button class="ibtn lp" aria-label="試聴">▶</button><div><div class="ln">${esc(it[2])}</div><div class="lm">${q?esc(it[1])+' ・ ':''}${libSec(it[4])} ・ ${esc(it[5])}</div></div><button class="ibtn play lu">入れる</button></div>`).join(''):'<div class="lnone">該当する音がありません</div>';
+  $('#lList').scrollTop=0}
+function libPlay(i,row){const on=LIB.cur===i;libStop();if(on)return;
+  const a=new Audio(LIB_BASE+'s/'+LIB.items[i][3]);a.volume=Math.min(1,show.master/100);LIB.au=a;LIB.cur=i;row.classList.add('on');row.querySelector('.lp').textContent='■';
+  a.addEventListener('ended',()=>{if(LIB.au===a)libStop()});a.play().catch(()=>{if(LIB.au===a){libStop();toast('試聴できませんでした。インターネットの接続を確認してください')}})}
+async function libUse(i,btn){if(LIB.busy)return;const it=LIB.items[i],key=LIB.key;LIB.busy=true;btn.textContent='取得中…';
+  try{const r=await fetch(LIB_BASE+'s/'+it[3]);if(!r.ok)throw 0;const blob=await r.blob();
+    const f=new File([blob],it[2]+'.'+(it[3].split('.').pop()),{type:blob.type||'audio/mpeg'});libClose();
+    if(await addFile(f,key)){if(/ループ/.test(it[1]+it[2])){const p=padAt(key);if(p){p.loop=true;save()}}toast(key.startsWith('q:')?`「${it[2]}」をキューに入れました`:`「${it[2]}」をパッドに入れました`);if(mode==='edit')openEditor(key)}}
+  catch(e){toast('取り込めませんでした。インターネットの接続を確認してください')}
+  LIB.busy=false;btn.textContent='入れる'}
+$('#lClose').addEventListener('click',libClose);
+$('#libDlg').addEventListener('click',e=>{if(e.target.id==='libDlg')libClose()});
+$('#lGrp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LIB.g=b.dataset.v;libRender()});
+$('#lTypes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LIB.t[LIB.g]=b.dataset.t;if(LIB.q){LIB.q='';$('#lQ').value=''}libRender()});
+$('#lQ').addEventListener('input',e=>{LIB.q=e.target.value;libRender()});
+$('#lList').addEventListener('click',e=>{const row=e.target.closest('.lrow');if(!row)return;const i=+row.dataset.i;
+  if(e.target.closest('.lu'))libUse(i,e.target.closest('.lu'));else libPlay(i,row)});
 /* ---------- undo / redo ---------- */
 function undoRedo(dir){if(saveT)commit();const from=dir<0?undoS:redoS,to=dir<0?redoS:undoS;
   if(!from.length){toast(dir<0?'元に戻せる操作はありません':'やり直せる操作はありません');return}
