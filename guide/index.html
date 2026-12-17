@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Otomaru 使い方ガイド</title>
+<meta name="description" content="芝居・イベントの効果音とBGMを出すWebアプリ Otomaru の使い方動画とマニュアル">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+:root{--bg:#0b0e14;--panel:#151a26;--line:#262c3c;--tx:#e6e9f2;--sub:#9aa2b8;--acc:#ffd84a}
+*{box-sizing:border-box}
+html{background:#0b0e14}
+body{margin:0;background:radial-gradient(circle at 50% 0,#1e2335,var(--bg) 60%);background-attachment:fixed;color:var(--tx);font:16px/1.7 "BIZ UDPGothic","Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:40px 20px 56px}
+header{text-align:center;margin-bottom:32px}
+.logo{width:96px;height:96px;display:block;margin:0 auto 8px}
+h1{font-size:44px;line-height:1.1;margin:0;letter-spacing:.03em}
+.catch{margin:8px 0 0;font-size:18px;font-weight:700}
+.lead{margin:6px 0 0;color:var(--sub);font-size:14px}
+.open{display:inline-block;margin-top:22px;background:var(--acc);color:#111;font-weight:700;text-decoration:none;padding:13px 34px;border-radius:12px;font-size:18px}
+.open:hover{filter:brightness(1.05)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-top:20px}
+h2{font-size:20px;margin:0 0 12px;display:flex;align-items:baseline;gap:10px}
+h2 small{font-size:13px;color:var(--sub);font-weight:400}
+video{width:100%;border-radius:10px;background:#000;display:block}
+.row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;border:1px solid #3a4157;color:var(--tx);text-decoration:none;padding:10px 20px;border-radius:10px;font-weight:700;background:#1c2232}
+.btn:hover{border-color:var(--acc)}
+ol{margin:0;padding-left:1.4em}
+li{margin:4px 0}
+.note{color:var(--sub);font-size:14px;margin:10px 0 0}
+.qr{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.qr img{width:150px;height:150px;background:#fff;border-radius:10px;padding:6px;image-rendering:pixelated}
+.url{font-family:ui-monospace,Menlo,monospace;font-size:14px;word-break:break-all;color:var(--sub)}
+footer{margin-top:28px;color:#6f778c;font-size:12px;text-align:center;line-height:1.8}
+@media (max-width:600px){h1{font-size:36px}.wrap{padding-top:28px}section{padding:18px 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="logo" aria-hidden="true"><defs><linearGradient id="obg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2335"/><stop offset="1" stop-color="#0b0e14"/></linearGradient><clipPath id="olens"><circle cx="462" cy="462" r="198"/></clipPath></defs><rect x="92" y="92" width="840" height="840" rx="190" fill="url(#obg)"/><circle cx="462" cy="462" r="198" fill="#141824"/><g clip-path="url(#olens)"><circle cx="358" cy="358" r="38" fill="#3a3f55"/><circle cx="462" cy="358" r="38" fill="#3a3f55"/><circle cx="358" cy="462" r="38" fill="#3a3f55"/><circle cx="462" cy="462" r="38" fill="#3a3f55"/><circle cx="566" cy="462" r="38" fill="#3a3f55"/><circle cx="358" cy="566" r="38" fill="#3a3f55"/><circle cx="462" cy="566" r="38" fill="#3a3f55"/><circle cx="566" cy="566" r="38" fill="#3a3f55"/><circle cx="566" cy="358" r="54" fill="none" stroke="#ffd84a" stroke-opacity=".45" stroke-width="10"/><circle cx="566" cy="358" r="38" fill="#ffd84a"/></g><circle cx="462" cy="462" r="216" fill="none" stroke="#e6e9f2" stroke-width="40"/><line x1="628" y1="628" x2="796" y2="796" stroke="#e6e9f2" stroke-width="66" stroke-linecap="round"/></svg>
+
+<h1>Otomaru</h1>
+<p class="catch">きっかけの音を、確実に。</p>
+<p class="lead">芝居・イベントの効果音とBGMを、パソコンでもスマホでも。</p>
+<a class="open" href="../">アプリを開く</a>
+</header>
+
+<section>
+<h2>使い方動画 <small>2分20秒・音声あり</small></h2>
+<video src="otomaru_guide.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+</section>
+
+<section>
+<h2>マニュアル <small>PDF・10ページ</small></h2>
+<div class="row">
+<a class="btn" href="otomaru_manual.pdf" target="_blank" rel="noopener">マニュアルを開く</a>
+<span class="note" style="margin:0">インストールの仕方、パッドとキューの設定、困ったときの確認まで。</span>
+</div>
+</section>
+
+<section>
+<h2>はじめに</h2>
+<ol>
+<li>「アプリを開く」でOtomaruを開く</li>
+<li>ホーム画面(PCはDockやスタートメニュー)に追加する。手順はマニュアルの「インストールの仕方」</li>
+<li>一度ネットにつないで開いておけば、本番は電波がなくても動きます</li>
+</ol>
+<p class="note">入れた音は、その端末のブラウザの中に保存されます。インターネット上には送られません。</p>
+</section>
+
+<section>
+<h2>このページを共有する</h2>
+<div class="qr">
+<img src="qr.png" alt="このページのQRコード" width="150" height="150">
+<div>
+<p style="margin:0 0 4px">スマホのカメラで読み取ると、このページが開きます。</p>
+<p class="url" style="margin:0">https://ssp-sound.github.io/otomaru/guide/</p>
+</div>
+</div>
+</section>
+
+<footer>
+ライブラリの音:Freesound(CC0)ほか、すべて権利フリー<br>
+動画の音声:VOICEVOX:冥鳴ひまり
+</footer>
+</div>
+</body>
+</html>
